@@ -1,0 +1,57 @@
+import { expect, test } from "bun:test";
+
+import { endOfYear } from "#src/calc.ts";
+import { isValid, toDate, toLunar, toSolar } from "#src/convert.ts";
+
+const TET_2026 = { year: 2026, month: 1, day: 1, leap: false };
+const EVE_2026 = { year: 2025, month: 12, day: 29, leap: false };
+
+test("uses Vietnam time (UTC+7): Tết dates that differ from the Chinese calendar", () => {
+  expect(toLunar("2007-02-17")).toEqual({ year: 2007, month: 1, day: 1, leap: false });
+  expect(toLunar("1985-01-21")).toEqual({ year: 1985, month: 1, day: 1, leap: false });
+  expect(toLunar({ year: 2026, month: 2, day: 17 })).toEqual({
+    year: 2026,
+    month: 1,
+    day: 1,
+    leap: false,
+  });
+});
+
+test("reads a Date by its local calendar day, and toDate gives local midnight", () => {
+  expect(toLunar(new Date(2026, 1, 17, 23, 59))).toEqual({
+    year: 2026,
+    month: 1,
+    day: 1,
+    leap: false,
+  });
+  expect(toDate({ year: 2026, month: 1, day: 1, leap: false })).toEqual(new Date(2026, 1, 17));
+});
+
+test("converts a leap-month date to its solar day", () => {
+  expect(toSolar({ year: 2023, month: 2, day: 1, leap: true })).toEqual({
+    year: 2023,
+    month: 3,
+    day: 22,
+  });
+});
+
+test("rejects days that do not exist", () => {
+  expect(() => toLunar("2026-02-30")).toThrow(RangeError);
+  expect(() => toLunar(new Date(Number.NaN))).toThrow(RangeError);
+  expect(isValid({ year: 2023, month: 3, day: 1, leap: true })).toBe(false); // 2023 repeats month 2
+  expect(isValid({ year: 2026, month: 2, day: 30, leap: false })).toBe(false); // month 2 of 2026 has 29 days
+  expect(isValid({ year: 2026, month: 2, day: 29, leap: false })).toBe(true);
+});
+
+test("reads an instant in the given time zone, whatever the runtime zone", () => {
+  const instant = new Date("2026-02-16T20:00:00Z"); // 03:00 on Feb 17 in Vietnam, Feb 16 in Los Angeles
+  expect(toLunar(instant, { timeZone: "Asia/Ho_Chi_Minh" })).toEqual(TET_2026);
+  expect(toLunar(instant, { timeZone: "America/Los_Angeles" })).toEqual(EVE_2026);
+  expect(() => toLunar(instant, { timeZone: "Mars/Olympus" })).toThrow(RangeError);
+});
+
+test("converts the last days of the table, which fall in the next solar year", () => {
+  expect(toLunar("2200-01-01")).toEqual({ year: 2199, month: 11, day: 15, leap: false });
+  const last = endOfYear({ year: 2199, month: 1, day: 1, leap: false });
+  expect(toLunar(toSolar(last))).toEqual(last);
+});

@@ -1,0 +1,7 @@
+node_modules
+dist
+.size
+_site
+.DS_Store
+*.tgz
+.env*

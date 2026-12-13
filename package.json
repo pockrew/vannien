@@ -1,0 +1,83 @@
+{
+  "name": "@pockrew/vannien",
+  "version": "0.1.0",
+  "description": "Vietnamese lunar calendar (âm lịch, lịch vạn niên) date library: conversion, arithmetic, can chi, solar terms, hoàng đạo",
+  "keywords": [
+    "amlich",
+    "am-lich",
+    "lich-am",
+    "lich-van-nien",
+    "lunar",
+    "lunar-calendar",
+    "lunisolar",
+    "vietnamese",
+    "vietnam",
+    "can-chi",
+    "tiet-khi",
+    "hoang-dao",
+    "tet"
+  ],
+  "license": "MIT",
+  "author": "damhungthinh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pockrew/vannien.git"
+  },
+  "homepage": "https://pockrew.github.io/vannien/",
+  "bugs": {
+    "url": "https://github.com/pockrew/vannien/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": [
+    "./src/**"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./chain": {
+      "types": "./dist/chain.d.ts",
+      "default": "./dist/chain.js"
+    },
+    "./astro": {
+      "types": "./dist/astro.d.ts",
+      "default": "./dist/astro.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "build": "rm -rf dist && bun build src/index.ts src/chain.ts src/astro.ts --outdir dist --target browser --format esm --splitting --minify && tsc -p tsconfig.build.json && bun scripts/dts-extensions.ts",
+    "gen:table": "bun scripts/gen-table.ts",
+    "test": "bun test && TZ=America/Los_Angeles bun test && TZ=Pacific/Kiritimati bun test",
+    "typecheck": "tsc && tsc -p site",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "bun run typecheck && bun run check:ui && bun run format:check && bun run test",
+    "size": "bun run build && bun scripts/size.ts",
+    "check:ui": "bun scripts/check-ui.ts",
+    "prepublishOnly": "bun run check && bun run build && node scripts/check-dist.mjs",
+    "docs": "bun run build && bun scripts/build-site.ts",
+    "docs:serve": "bun run docs && bun scripts/serve-site.ts"
+  },
+  "devDependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/bun": "^1.4.5",
+    "astronomy-engine": "^2.1.19",
+    "prettier": "3.10.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

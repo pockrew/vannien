@@ -1,0 +1,98 @@
+# Design decisions
+
+Goal: the lightest Vietnamese lunar calendar for JS/TS that works as a full date library (convert, arithmetic,
+compare, can chi, solar terms, format). Zero runtime dependencies, ESM only, tree-shakable.
+
+Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up day information. Lunar arithmetic
+(add/diff/startOf), leap-aware month math and token formatting were missing. Chinese calendars (`lunar-javascript`,
+`Intl` `chinese`) use UTC+8, so some dates differ (e.g. Tết 1985, 2007).
+
+## Decided
+
+| #   | Topic           | Decision                                                                                                                                                           |
+| --- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | API             | Functional, tree-shakable core (date-fns style) on plain `LunarDate {year, month, day, leap}`. Thin immutable class on a separate entry `@pockrew/vannien/chain`.  |
+| 2   | Core            | Hybrid. Bit-packed table for lunar years 1800–2199. Other years: the same rules on a Meeus ephemeris, opt-in via `@pockrew/vannien/astro`; otherwise `RangeError`. |
+| 3   | Leap month math | A leap month counts as one month: 15/2/2023 + 1 month = 15/2 nhuận/2023. Day clamps to the month length (30 → 29).                                                 |
+| 4   | Tooling         | bun (install, `bun build`, `bun:test`), `tsc` for `.d.ts` only, Prettier.                                                                                          |
+
+## Calendar and input
+
+- Time zone UTC+7 for every year (as Hồ Ngọc Đức's rules). Vietnam used UTC+8 rules before 1968; not modelled.
+- Solar input: a `Date` or an ISO string with an offset is an instant, read as its calendar day in `{ timeZone }`
+  (via `Intl`) or the local zone. `YYYY-MM-DD` and offset-less date-times name their day as is. Malformed or impossible
+  strings throw. Tests run in 3 zones. Proleptic Gregorian.
+- Solar string layouts: an `InputOptions.format` option (`YYYY`, `MM`/`M`, `DD`/`D`, `[text]`) on every function that
+  takes a day, rather than a separate `parseSolar`. A formatted string names a day; `timeZone` does not move it.
+  `format`, `parse` and this option share `src/template.ts`.
+- Bad input never returns a day: every public function throws `RangeError` naming the value (fractional, `NaN` or
+  string numbers, objects without `leap` where a `LunarDate` is typed, unknown chain units).
+  `tests/validation.test.ts` fails until a new export or `Lunar` method is listed there.
+- Untrusted input stays cheap: the fallback is limited to lunar years 1–9999 (bounds year-by-year loops and the year
+  cache), template reading takes at most 200 characters with exact-word patterns (no ReDoS), and the time-zone
+  formatter cache is capped.
+
+## Table and accuracy
+
+- Table: 4 chars/year in a base64 alphabet, 22 bits = month lengths (13) + leap month (4) + Tết offset from Jan 20 (5).
+  `tests/year.test.ts` regenerates it from the precise ephemeris and round-trips every day. The table (1.1 KB gzip)
+  buys speed, not bytes; years are cached after first use.
+- The table applies Hồ Ngọc Đức's rules to a precise ephemeris (astronomy-engine, a dev dependency for `gen:table` and
+  tests only). It differs from amlich.js in 8 of 400 years: 1938 (leap month 7, not 8) and one month start in 2072,
+  2085, 2130, 2150, 2159, 2198, 2199. Solar terms: the Meeus sun plus 24 generated day fixes, so every day in 1800–2199
+  matches the precise ephemeris.
+- `src/ephemeris.ts` is written from Meeus, _Astronomical Algorithms_ (2nd ed.): ch. 25 sun, ch. 49 new moons with
+  planetary terms, and Espenak & Meeus ΔT. It contains no amlich.js code. New moons are within 1 minute of
+  astronomy-engine in 1800–2200, the low-accuracy sun within 15. The fallback matches the table in 393 of 400 years; the
+  other 7 hinge on a new moon or term under a minute from midnight.
+- A truncated VSOP87 sun cut term fixes to 5 but cost ~1.2 KB gzip and changed no month, so it was dropped. Revisit if
+  solar terms after 2199 need it.
+
+## Rules
+
+- `addYears` from a leap month into a year without that leap month lands on the regular month.
+- `differenceInMonths/Years`: whole units, date-fns style.
+- Can chi: year `(y+6)%10, (y+8)%12`; month `(12y+m+3)%10, (m+1)%12`, and a leap month uses its regular month's;
+  day `(jd+9)%10, (jd+1)%12`. Hour 23:00 counts as the next day's Tý.
+- Solar term of a day = sun longitude section at the end of that local day.
+- Anniversary (sinh nhật âm, giỗ): always in the regular month, even for a leap-month date; day 30 → 29 in a 29-day month.
+- Day star (hoàng đạo/hắc đạo): 12-star cycle anchored on the solar-term month (tiết lệnh, from Lập xuân), not the
+  lunar month. Giờ hoàng đạo use the same cycle anchored on the day branch.
+- `parse` is the inverse of `format`: case and space lenient, `L` optional, can chi / con giáp must be real names but
+  are not checked against the date.
+- Format tokens: `YYYY MMMM MM M DD D L CY CM CD Z`, `[...]` escapes. `MMMM` = Giêng…Chạp (month 11 = "Một"),
+  `L` = "nhuận".
+
+## Build
+
+- Modules: `types` · `util` · `jd` · `template` · `solar-input` · `ephemeris` · `year` (table codec) · `convert` ·
+  `calc` · `canchi` · `stars` · `anniversary` · `solar-term` · `format` · `parse` · `astro` (entry) · `chain` (entry).
+- `"sideEffects": ["./src/**"]`, not `false`: with `false`, `bun build --splitting` emits dangling exports
+  (`Export 'A' is not defined`). `src` is not published, so consumers still see `dist` as side-effect free.
+  `scripts/check-dist.mjs` loads `dist` in Node before publish and in CI.
+- `.d.ts` import paths are rewritten from `.ts` to `.js` (`scripts/dts-extensions.ts`) so TypeScript 4.7–4.9 accepts them.
+
+## Docs site
+
+- Static page in `_site/` (GitHub Pages via Actions), in reading order: getting started, playground, guide, API.
+  No runtime framework.
+- The API reference is generated from `dist/*.d.ts`. Every function has an example in `scripts/site/api-examples.ts`;
+  results are computed at build time, and the build fails on a missing or failing example.
+- Playground: one card, two tabs. "Pick a day" keeps one selected day shown by the solar selects, the lunar selects, the
+  calendar and the facts. "Write code" runs as you type in a Web Worker (`site/runner.ts`, stopped after 2 s) and
+  understands real `import` lines. "Try" on any example opens it there.
+- Install: tabs for npm, pnpm, yarn, bun and deno (choice remembered), plus a CDN `<script type="module">`.
+- Troubleshooting: one entry per error message (`scripts/site/troubleshoot.ts`), plus setup errors and results that
+  look wrong. The build runs each failing example and fails unless it throws the message the entry is filed under; a
+  playground error links to its entry. A new `throw` in `src` needs an entry there.
+- Styling: Tailwind v4 CLI with semantic tokens in `site/style.css` (`.dark` swap), no arbitrary values or raw colours
+  (`bun run check:ui`), class recipes + `cn()` in `site/ui.ts`, Hugeicons, ≥ 40px targets, works from 320px, reduced
+  motion respected.
+- One language per page: `/` English, `/vi/` Vietnamese, switch remembered in localStorage; Vietnamese browsers land
+  on `/vi/`. UI strings in `site/i18n.ts`; Vietnamese API text in `scripts/site/api-vi.ts`, and the build fails when a
+  TSDoc lacks a translation. Library output stays Vietnamese.
+- Selects are a custom select-only combobox (`site/select.ts`, WAI-ARIA APG keyboard model, type-ahead).
+
+## Later
+
+- Size budget in `check`.

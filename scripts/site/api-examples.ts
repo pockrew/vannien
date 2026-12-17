@@ -50,6 +50,17 @@ export const API_EXAMPLES: Record<string, readonly string[]> = {
   dayStar: ['dayStar("2026-02-17")'],
   luckyHours: ['luckyHours("2026-02-17").length', 'luckyHours("2026-02-17")[0]'],
 
+  dayOfficer: ['dayOfficer("2026-12-14")'],
+  dayMansion: ['dayMansion("2026-12-14")'],
+  soundElement: ['soundElement(dayCanChi("2026-12-14"))', "soundElement(yearCanChi(1990)).name"],
+  clashingAges: ['clashingAges("2026-12-14").map((age) => age.name)'],
+  harmoniousAges: ['harmoniousAges("2026-12-14")'],
+  travelDirections: ['travelDirections("2026-12-14")'],
+  travelHours: ['travelHours("2026-12-14")[0]'],
+  daySpirits: ['daySpirits("2026-12-14")'],
+  dayActivities: ['dayActivities("2026-12-14").suitable'],
+  dayTaboos: ['dayTaboos("2026-01-06")'],
+
   anniversary: ["anniversary({ year: 2023, month: 2, day: 10, leap: true }, 2026)"],
   nextAnniversary: [
     'nextAnniversary({ year: 1990, month: 3, day: 10, leap: false }, "2026-06-01")',

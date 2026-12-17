@@ -3,7 +3,7 @@ import { sunSection } from "./ephemeris.ts";
 import { jdFromSolar, solarFromJd } from "./jd.ts";
 import { TERM_BASE, TERM_FIXES } from "./table.ts";
 import type { DateInput, InputOptions, SolarDate } from "./types.ts";
-import { at, integer } from "./util.ts";
+import { at, integer, mod } from "./util.ts";
 
 const TERMS = [
   "Xuân phân",
@@ -54,7 +54,11 @@ const termFixes = (): Map<number, number> => {
 };
 
 /** Index of the term in effect at the end of a day (precise in 1800-2199). */
-const termIndex = (jd: number): number => termFixes().get(jd) ?? sunSection(jd + 1, 24);
+export const termIndex = (jd: number): number => termFixes().get(jd) ?? sunSection(jd + 1, 24);
+
+/** Branch of the solar-term month (tiết lệnh) a day is in: Lập xuân opens Dần, every second term the next. */
+export const termMonthChi = (jd: number): number =>
+  mod(Math.floor((termIndex(jd) + 1) / 2) + 3, 12);
 
 const term = (index: number): SolarTerm => ({ index, name: at(TERMS, index) });
 

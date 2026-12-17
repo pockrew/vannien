@@ -1,6 +1,6 @@
 import { type CanChi, hourCanChi } from "./canchi.ts";
 import { toJd } from "./convert.ts";
-import { solarTerm } from "./solar-term.ts";
+import { termMonthChi } from "./solar-term.ts";
 import type { DateInput, InputOptions } from "./types.ts";
 import { at, mod } from "./util.ts";
 
@@ -37,7 +37,7 @@ export type HourSlot = CanChi & { start: number; end: number; star: Star };
  * Star on branch `chi` when the cycle is set by branch `anchor` (the month for days, the day
  * for hours): anchors Dần/Thân put Thanh Long on Tý, each next anchor pair moves it two branches.
  */
-const starOf = (anchor: number, chi: number): Star => {
+export const starOf = (anchor: number, chi: number): Star => {
   const index = mod(chi - 2 * mod(anchor - 2, 6), 12);
   return { index, name: at(STARS, index), lucky: ((LUCKY_MASK >> index) & 1) === 1 };
 };
@@ -48,9 +48,8 @@ const starOf = (anchor: number, chi: number): Star => {
  * @throws RangeError when the day does not exist or is out of range
  */
 export const dayStar = (input: DateInput, options?: InputOptions): Star => {
-  // Lập xuân (term 21) opens the Dần month; every second term opens the next branch.
-  const monthChi = mod(Math.floor((solarTerm(input, options).index + 1) / 2) + 3, 12);
-  return starOf(monthChi, mod(toJd(input, options) + 1, 12));
+  const jd = toJd(input, options);
+  return starOf(termMonthChi(jd), mod(jd + 1, 12));
 };
 
 /**

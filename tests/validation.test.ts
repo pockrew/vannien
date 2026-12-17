@@ -2,12 +2,14 @@
 // with a TypeError. New exports and `Lunar` methods fail the coverage test until listed here.
 import { expect, test } from "bun:test";
 
+import * as almanac from "#src/almanac.ts";
 import * as astro from "#src/astro.ts";
 import * as chain from "#src/chain.ts";
 import * as main from "#src/index.ts";
 import { show } from "#src/util.ts";
 
-type Kind = "number" | "lunar" | "input" | "optionalInput" | "unit" | "zone" | "text" | "format";
+type Kind =
+  "number" | "lunar" | "input" | "optionalInput" | "unit" | "zone" | "text" | "format" | "canChi";
 type Call = (bad: never) => unknown;
 
 const DAY = { year: 2026, month: 1, day: 1, leap: false };
@@ -53,6 +55,19 @@ const BAD: Record<Kind, unknown[]> = {
     { ...DAY, leap: "false" },
   ],
   optionalInput: [null, 42, "17/02/2026", { ...DAY, day: 31 }],
+  canChi: [
+    undefined,
+    null,
+    42,
+    "Giáp Tý",
+    {},
+    { can: 0, chi: 1 },
+    { can: 10, chi: 0 },
+    { can: 0, chi: 12 },
+    { can: -2, chi: 0 },
+    { can: 0.5, chi: 0.5 },
+    { can: "0", chi: "0" },
+  ],
   unit: ["days", "week", "toString", "constructor", null, 1],
   zone: ["Asia/Hanoi", "GMT+7"],
   format: ["DD/MM/YY", "D MMMM YYYY", "DD/MM/YYYY L", "", null, 42],
@@ -139,6 +154,16 @@ const FUNCTIONS: Cases = {
   solarTerm: [["input", (b) => main.solarTerm(b)]],
   solarTerms: [["number", (b) => main.solarTerms(b)]],
   dayStar: [["input", (b) => main.dayStar(b)]],
+  dayOfficer: [["input", (b) => almanac.dayOfficer(b)]],
+  dayMansion: [["input", (b) => almanac.dayMansion(b)]],
+  soundElement: [["canChi", (b) => almanac.soundElement(b)]],
+  clashingAges: [["input", (b) => almanac.clashingAges(b)]],
+  harmoniousAges: [["input", (b) => almanac.harmoniousAges(b)]],
+  travelDirections: [["input", (b) => almanac.travelDirections(b)]],
+  travelHours: [["input", (b) => almanac.travelHours(b)]],
+  dayTaboos: [["input", (b) => almanac.dayTaboos(b)]],
+  daySpirits: [["input", (b) => almanac.daySpirits(b)]],
+  dayActivities: [["input", (b) => almanac.dayActivities(b)]],
   luckyHours: [["input", (b) => main.luckyHours(b)]],
   lunar: [["optionalInput", (b) => chain.lunar(b)]],
   Lunar: [["input", (b) => new chain.Lunar(b)]],
@@ -209,7 +234,7 @@ test("isValid answers false instead of throwing", () => {
 });
 
 test("every export and Lunar method is covered", () => {
-  const exported = [main, chain, astro].flatMap((module) =>
+  const exported = [main, chain, astro, almanac].flatMap((module) =>
     Object.entries(module)
       .filter(([, value]) => typeof value === "function")
       .map(([name]) => name),
@@ -245,6 +270,15 @@ test("every function taking a day passes the format option on", () => {
     [main.solarTerm(text, options), main.solarTerm(iso)],
     [main.dayStar(text, options), main.dayStar(iso)],
     [main.luckyHours(text, options), main.luckyHours(iso)],
+    [almanac.dayOfficer(text, options), almanac.dayOfficer(iso)],
+    [almanac.dayMansion(text, options), almanac.dayMansion(iso)],
+    [almanac.clashingAges(text, options), almanac.clashingAges(iso)],
+    [almanac.harmoniousAges(text, options), almanac.harmoniousAges(iso)],
+    [almanac.travelDirections(text, options), almanac.travelDirections(iso)],
+    [almanac.travelHours(text, options), almanac.travelHours(iso)],
+    [almanac.dayTaboos(text, options), almanac.dayTaboos(iso)],
+    [almanac.daySpirits(text, options), almanac.daySpirits(iso)],
+    [almanac.dayActivities(text, options), almanac.dayActivities(iso)],
     [main.nextAnniversary(DAY, text, options), main.nextAnniversary(DAY, iso)],
     [chain.lunar(text, options).toString(), chain.lunar(iso).toString()],
     [lunar.diff(text, "day", options), lunar.diff(iso)],

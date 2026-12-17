@@ -1,7 +1,8 @@
 # @pockrew/vannien
 
 Lightweight Vietnamese lunar calendar (âm lịch) as a date library: conversion, lunar date arithmetic,
-can chi, solar terms, hoàng đạo days and hours, anniversaries, format and parse.
+can chi, solar terms, hoàng đạo days and hours, anniversaries, format and parse, plus lịch vạn niên facts of a day
+(trực, 28 tú, sao tốt/xấu, việc nên/kiêng) on a separate entry.
 Zero dependencies, ESM, tree-shakable (`toLunar` alone ≈ 4 KB gzip, everything ≈ 7 KB).
 
 Docs, playground and troubleshooting: https://pockrew.github.io/vannien/ (English and Vietnamese).
@@ -36,14 +37,14 @@ lunar("2026-02-17").add(1, "month").endOf("month").format(); // "29/02/2026"
 
 ## API
 
-| Area        | Functions                                                                                                                                                                           |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Convert     | `toLunar`, `toSolar`, `toDate`, `today`, `isValid`, `toJd`, `fromJd`                                                                                                                |
-| Arithmetic  | `addDays/Months/Years`, `differenceInDays/Months/Years`, `startOf/endOfMonth`, `startOf/endOfYear`, `daysInMonth`, `daysInYear`, `leapMonth`, `compare`, `isBefore/isAfter/isEqual` |
-| Can chi     | `yearCanChi`, `monthCanChi`, `dayCanChi`, `hourCanChi`, `zodiac`                                                                                                                    |
-| Almanac     | `solarTerm`, `solarTerms(year)`, `dayStar` (hoàng đạo/hắc đạo), `luckyHours` (giờ hoàng đạo)                                                                                        |
-| Anniversary | `anniversary(date, year)`, `nextAnniversary(date, from?)`: sinh nhật âm, ngày giỗ                                                                                                   |
-| Text        | `format(date, template)`, `parse(text, template)`                                                                                                                                   |
+| Area         | Functions                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Convert      | `toLunar`, `toSolar`, `toDate`, `today`, `isValid`, `toJd`, `fromJd`                                                                                                                |
+| Arithmetic   | `addDays/Months/Years`, `differenceInDays/Months/Years`, `startOf/endOfMonth`, `startOf/endOfYear`, `daysInMonth`, `daysInYear`, `leapMonth`, `compare`, `isBefore/isAfter/isEqual` |
+| Can chi      | `yearCanChi`, `monthCanChi`, `dayCanChi`, `hourCanChi`, `zodiac`                                                                                                                    |
+| Terms, stars | `solarTerm`, `solarTerms(year)`, `dayStar` (hoàng đạo/hắc đạo), `luckyHours` (giờ hoàng đạo)                                                                                        |
+| Anniversary  | `anniversary(date, year)`, `nextAnniversary(date, from?)`: sinh nhật âm, ngày giỗ                                                                                                   |
+| Text         | `format(date, template)`, `parse(text, template)`                                                                                                                                   |
 
 Format tokens: `YYYY`, `MMMM` (Giêng…Chạp), `MM`, `M`, `DD`, `D`, `L` ("nhuận"), `CY`/`CM`/`CD` (can chi of year/month/day),
 `Z` (con giáp); `[text]` is literal. Invalid dates, non-integer numbers and unsupported years throw `RangeError`.
@@ -54,6 +55,37 @@ Rules worth knowing:
 - Anniversaries always fall in the regular month, even for a leap-month date.
 - Day stars follow the solar-term month (from Lập xuân), as traditional almanacs do.
 - 23:00 belongs to the next day's Tý hour.
+
+## Almanac (lịch vạn niên)
+
+A separate entry, so the main one stays small:
+
+```ts
+import { clashingAges, dayActivities, dayOfficer, daySpirits } from "@pockrew/vannien/almanac";
+
+dayOfficer("2026-12-14").name; // "Khai" (6/11 Bính Ngọ, a Nhâm Tuất day)
+clashingAges("2026-12-14").map((age) => age.name); // ["Bính Thìn", "Giáp Thìn"]
+daySpirits("2026-12-14").lucky.map((s) => s.name); // ["Nguyệt Đức", "Thời Dương", "Sinh Khí"]
+dayActivities("2026-12-14").suitable[0]?.name; // "Cúng tế"
+```
+
+| Area       | Functions                                                                                                             |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| Day facts  | `dayOfficer` (trực), `dayMansion` (28 tú), `soundElement(canChi)` (nạp âm), `dayTaboos` (Tam nương, …)                |
+| Ages       | `clashingAges` (kỵ tuổi), `harmoniousAges` (lục hợp, tam hợp)                                                         |
+| Travel     | `travelDirections` (Hỷ thần, Tài thần, Hạc thần), `travelHours` (giờ xuất hành Lý Thuần Phong)                        |
+| Spirits    | `daySpirits`: sao tốt (cát thần) and sao xấu (hung sát) of the day                                                    |
+| Activities | `dayActivities`: việc nên làm and việc kiêng among the book's 37 dân dụng activities, each with the spirits behind it |
+
+Sources and rules:
+
+- Sao tốt/xấu and việc nên/kiêng follow Khâm định Hiệp Kỷ Biện Phương Thư (1739). Spirits are tested
+  against the book's own month tables; activities are weighed by the book's rules (quyển 10, 11) and tested clause by
+  clause, since its day-by-day tables are not online. Folk almanacs are laxer and mark nên on many days the book
+  weighs as kiêng.
+- Trực and sao tốt/xấu follow the solar-term month (tiết lệnh), as the book and xemlicham.com do.
+- Trực, 28 tú, kỵ tuổi, hướng xuất hành and giờ xuất hành match xemlicham.com; other sites disagree with it and each other.
+- Size: facts ≈ 7 KB gzip, `daySpirits` ≈ 9 KB, `dayActivities` ≈ 14 KB.
 
 ## Time zones
 

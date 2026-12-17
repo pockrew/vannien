@@ -58,6 +58,36 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 - Anniversary (sinh nhật âm, giỗ): always in the regular month, even for a leap-month date; day 30 → 29 in a 29-day month.
 - Day star (hoàng đạo/hắc đạo): 12-star cycle anchored on the solar-term month (tiết lệnh, from Lập xuân), not the
   lunar month. Giờ hoàng đạo use the same cycle anchored on the day branch.
+- Almanac facts (`src/facts.ts`, entry `@pockrew/vannien/almanac`), checked against xemlicham.com for 13 days in 2023-2026:
+  - Trực: Kiến on the day whose branch is the solar-term month's, so a new tiết month repeats the trực.
+  - 28 tú: fixed to the week (JD 2461389, 2026-12-14, is Tâm). Kiết/hung as the classic list.
+  - Kỵ tuổi: the clashing branch with the stem the day's stem overcomes, plus the age whose nạp âm the day's
+    overcomes. Other "tuổi xung" lists in the wild disagree; this one matches the printed "kỵ các tuổi".
+  - Hỷ thần by stem mod 5, Tài thần by stem (Vietnamese table, not lunar-javascript's), Hạc thần from Kỷ Dậu
+    (6/5 days per side, 16 in heaven).
+  - Lý Thuần Phong: Tiểu Lục Nhâm, `(month + day + hour - 3) % 6`, leap month as its regular month.
+  - Taboo days: Tam nương, Nguyệt kỵ, Dương Công kỵ nhật (13 fixed dates, also in a leap month), Nguyệt tận.
+- Day spirits (`src/spirits.ts`): the cát thần / hung sát list of Khâm định Hiệp Kỷ Biện Phương Thư quyển 10, rules
+  from quyển 4-7 and 9, rule data kept as the book's characters. Months are solar-term months, as in the book and
+  xemlicham; ngaydep uses lunar months and differs when the two disagree. Tests read the book's month tables (quyển
+  20-31, fixture from Wikisource): 12 headers over 120 days each and ~675 printed day rows (trực,
+  bảo/nghĩa/chế/chuyên/phạt, nạp âm order). Not computed (owner decision 2026-12-17): trường/đoản tinh, phục xã,
+  huyền/vọng. Khí vãng vong counts N days after the term day (+N); the book does not show a worked example. Where the
+  book's notes (án, Khảo nguyên) correct the older Lịch lệ text, the correction wins: Bát phong, Địa nang (23 of 48
+  characters miscopied), Phục nhật (one stem a month). lunar-javascript (test-only, in a sandbox, not a dependency)
+  agrees on all 720 month × can chi cells for the spirits both compute, apart from slips in its table.
+- Activities (`src/activities.ts`, owner decision 2026-12-14: two layers): the 37 dân dụng activities. Layer 1 lists
+  the day's nên/kiêng signs per activity from quyển 11, exactly as printed. Layer 2 weighs them by the quyển 10 notes
+  (chỉ kỵ, bất chú nghi diệc bất chú kỵ, chư sự giai kỵ, do kỵ, tòng trọng luận) and Phô chú điều lệ. The book's
+  day-by-day month tables and Nghi kỵ đẳng đệ biểu are not transcribed online (Wikisource keeps only the day headers;
+  ctext refuses automated access), so layer 2 is tested clause by clause, not against printed days. Folk almanacs
+  (lunar-javascript's Thông thư table) are laxer: they mark nên on many days the book weighs as kiêng. Two readings:
+  "Thiên Đức Nguyệt Đức hợp" is read as the listed spirits, not as all four Đức; "Đức hợp, Thiên xá, Thiên nguyện
+  meet: nothing is avoided" drops only what a Đức can weigh, so Vãng vong and Tứ ly still hold. Without phục xã and
+  huyền/vọng (owner decision 2026-12-17): Tắm gội skips its phục xã rule; Chữa bệnh avoids day 1 and day 15 (as vọng),
+  not the huyền days.
+- Nạp âm names follow Vietnamese almanacs; the book has Tỉnh Tuyền Thủy, Sa Thạch Kim, Đại Dịch Thổ for Tuyền Trung
+  Thủy, Sa Trung Kim, Đại Trạch Thổ.
 - `parse` is the inverse of `format`: case and space lenient, `L` optional, can chi / con giáp must be real names but
   are not checked against the date.
 - Format tokens: `YYYY MMMM MM M DD D L CY CM CD Z`, `[...]` escapes. `MMMM` = Giêng…Chạp (month 11 = "Một"),
@@ -66,7 +96,9 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 ## Build
 
 - Modules: `types` · `util` · `jd` · `template` · `solar-input` · `ephemeris` · `year` (table codec) · `convert` ·
-  `calc` · `canchi` · `stars` · `anniversary` · `solar-term` · `format` · `parse` · `astro` (entry) · `chain` (entry).
+  `calc` · `canchi` · `stars` · `facts` · `spirits` · `activities` · `anniversary` · `solar-term` · `format` · `parse` ·
+  `astro` (entry) · `chain` (entry) · `almanac` (entry: facts + spirits + activities, owner decision 2026-12-14: kept
+  in the lib, off the main entry).
 - `"sideEffects": ["./src/**"]`, not `false`: with `false`, `bun build --splitting` emits dangling exports
   (`Export 'A' is not defined`). `src` is not published, so consumers still see `dist` as side-effect free.
   `scripts/check-dist.mjs` loads `dist` in Node before publish and in CI.

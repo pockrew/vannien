@@ -37,6 +37,11 @@ const SECTIONS: {
   { module: "types", title: { en: "Types", vi: "Kiểu dữ liệu" } },
   { module: "chain", title: { en: "Chain", vi: "Gọi nối chuỗi" }, entry: `${PACKAGE}/chain` },
   {
+    module: "almanac",
+    title: { en: "Almanac (lịch vạn niên)", vi: "Lịch vạn niên: trực, tú, sao tốt xấu" },
+    entry: `${PACKAGE}/almanac`,
+  },
+  {
     module: "astro",
     title: { en: "Years outside 1800–2199", vi: "Năm ngoài 1800–2199" },
     entry: `${PACKAGE}/astro`,

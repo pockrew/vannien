@@ -1,4 +1,5 @@
 // Runs playground code: real `import` lines from the package work, so code can be copied as is.
+import * as almanac from "#src/almanac.ts";
 import * as astro from "#src/astro.ts";
 import * as chain from "#src/chain.ts";
 import * as vn from "#src/index.ts";
@@ -13,6 +14,7 @@ export const MODULES: Record<string, object> = {
   [PACKAGE]: vn,
   [`${PACKAGE}/chain`]: chain,
   [`${PACKAGE}/astro`]: astro,
+  [`${PACKAGE}/almanac`]: almanac,
 };
 
 export interface RunResult {

@@ -1,6 +1,6 @@
 {
   "name": "@pockrew/vannien",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Vietnamese lunar calendar (âm lịch, lịch vạn niên) date library: conversion, arithmetic, can chi, solar terms, hoàng đạo",
   "keywords": [
     "amlich",
@@ -43,6 +43,10 @@
       "types": "./dist/chain.d.ts",
       "default": "./dist/chain.js"
     },
+    "./almanac": {
+      "types": "./dist/almanac.d.ts",
+      "default": "./dist/almanac.js"
+    },
     "./astro": {
       "types": "./dist/astro.d.ts",
       "default": "./dist/astro.js"
@@ -58,7 +62,7 @@
     "#src/*": "./src/*"
   },
   "scripts": {
-    "build": "rm -rf dist && bun build src/index.ts src/chain.ts src/astro.ts --outdir dist --target browser --format esm --splitting --minify && tsc -p tsconfig.build.json && bun scripts/dts-extensions.ts",
+    "build": "rm -rf dist && bun build src/index.ts src/chain.ts src/astro.ts src/almanac.ts --outdir dist --target browser --format esm --splitting --minify && tsc -p tsconfig.build.json && bun scripts/dts-extensions.ts",
     "gen:table": "bun scripts/gen-table.ts",
     "test": "bun test && TZ=America/Los_Angeles bun test && TZ=Pacific/Kiritimati bun test",
     "typecheck": "tsc && tsc -p site",

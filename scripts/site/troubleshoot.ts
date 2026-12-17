@@ -220,6 +220,21 @@ module.exports = {
     fixCode: ['hourCanChi("2026-02-17", 0).name'],
   },
   {
+    id: "invalid-can-chi",
+    group: "runtime",
+    title: "RangeError: Invalid can chi: …",
+    cause: {
+      en: "`soundElement` takes a `CanChi` object (`can` 0–9, `chi` 0–11, both even or both odd), not a name string.",
+      vi: "`soundElement` nhận object `CanChi` (`can` 0–9, `chi` 0–11, cùng chẵn hoặc cùng lẻ), không nhận chuỗi tên.",
+    },
+    fails: ['soundElement("Giáp Tý")'],
+    fix: {
+      en: "Pass the result of `yearCanChi`, `monthCanChi`, `dayCanChi` or `hourCanChi`.",
+      vi: "Truyền kết quả của `yearCanChi`, `monthCanChi`, `dayCanChi` hoặc `hourCanChi`.",
+    },
+    fixCode: ["soundElement(yearCanChi(1990)).name"],
+  },
+  {
     id: "invalid-unit",
     group: "runtime",
     title: 'RangeError: Invalid unit: "…"',

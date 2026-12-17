@@ -16,7 +16,7 @@ const en = {
     "Lightweight Vietnamese lunar calendar date library: conversion, lunar arithmetic, stems and branches, solar terms, auspicious days. API docs and playground.",
   heading: "The Vietnamese lunar calendar for JavaScript",
   tagline:
-    "A tiny, tree-shakable date library for the Vietnamese lunar calendar: conversion, lunar date arithmetic, stems and branches, solar terms, auspicious days and hours, anniversaries, format and parse.",
+    "A tiny, tree-shakable date library for the Vietnamese lunar calendar: conversion, lunar date arithmetic, stems and branches, solar terms, auspicious days and hours, anniversaries, format and parse, plus lịch vạn niên facts of a day.",
   facts: ["Zero dependencies", "≈ 4 KB gzip core", "Precise 1800–2199", "TypeScript", "ESM"],
   language: "Language",
   copy: "Copy",
@@ -149,7 +149,7 @@ const vi: Strings = {
     "Thư viện âm lịch Việt Nam gọn nhẹ: chuyển đổi, tính ngày âm, can chi, tiết khí, ngày giờ hoàng đạo. Tài liệu API và trang chạy thử.",
   heading: "Âm lịch Việt Nam cho JavaScript",
   tagline:
-    "Thư viện ngày tháng âm lịch nhỏ gọn, tree-shakable: chuyển đổi, cộng trừ ngày âm, can chi, tiết khí, ngày giờ hoàng đạo, ngày giỗ, định dạng và đọc chuỗi ngày.",
+    "Thư viện ngày tháng âm lịch nhỏ gọn, tree-shakable: chuyển đổi, cộng trừ ngày âm, can chi, tiết khí, ngày giờ hoàng đạo, ngày giỗ, định dạng và đọc chuỗi ngày, cùng các thông tin lịch vạn niên của ngày.",
   facts: ["Không phụ thuộc", "Lõi ≈ 4 KB gzip", "Chính xác 1800–2199", "TypeScript", "ESM"],
   language: "Ngôn ngữ",
   copy: "Sao chép",

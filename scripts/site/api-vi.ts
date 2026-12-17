@@ -108,6 +108,66 @@ export const SUMMARY: Record<string, string> = {
     "Số ngày của từng tháng theo thứ tự trong năm, kể cả tháng nhuận (12 hoặc 13 phần tử).",
   useAstronomical:
     "Cho mọi hàm xử lý được các năm âm 1–9999 ngoài 1800–2199 bằng cách tính khi cần với lịch thiên văn Meeus (kém chính xác hơn bảng có sẵn, càng xa hiện tại càng lệch).",
+  Element: "Một trong ngũ hành.",
+  Officer: "Một trong 12 trực (thập nhị kiến trừ) của ngày.",
+  "Officer.index": "0 = Kiến, rồi Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế.",
+  Mansion: "Một trong nhị thập bát tú (28 sao).",
+  "Mansion.index": "0 = Giác, theo thứ tự truyền thống.",
+  "Mansion.name": 'Tên ngắn, ví dụ "Tâm".',
+  "Mansion.fullName": 'Tên đủ kèm thất diệu và con vật, ví dụ "Tâm Nguyệt Hồ".',
+  "Mansion.lucky": "`true` nếu là kiết tú (sao tốt).",
+  SoundElement: "Ngũ hành nạp âm của một cặp can chi.",
+  "SoundElement.index": "0-29: cặp lục thập hoa giáp, 0 = Giáp Tý-Ất Sửu.",
+  "SoundElement.name": 'Ví dụ "Đại Hải Thủy".',
+  TravelDirections: "Hướng các thần xuất hành trong ngày.",
+  "TravelDirections.joy": "Hỷ thần (vui vẻ).",
+  "TravelDirections.wealth": "Tài thần (tiền tài).",
+  "TravelDirections.avoid": "Hạc thần (nên tránh); `null` vào 16 ngày Hạc thần ở trên trời.",
+  TravelHour: "Một canh giờ kèm điềm xuất hành theo Lý Thuần Phong.",
+  "TravelHour.chi": "Địa chi của canh giờ, 0 = Tý (23:00-01:00).",
+  "TravelHour.index": "0 = Đại An, rồi Lưu Niên, Tốc Hỷ, Xích Khẩu, Tiểu Cát, Không Vong.",
+  Spirit: "Một thần sát (sao tốt hoặc xấu) của ngày.",
+  "Spirit.name": 'Tên Hán-Việt, ví dụ "Thiên Đức".',
+  "Spirit.han": "Tên chữ Hán trong sách.",
+  DaySpirits: "Các sao tốt (cát thần) và sao xấu (hung sát) của ngày.",
+  daySpirits:
+    "Sao tốt và sao xấu (thần sát) của ngày theo quy tắc của Khâm định Hiệp Kỷ Biện Phương Thư (1739), theo thứ tự trong sách. Tháng là tháng tiết lệnh.",
+  Activity: "Một việc trong 37 việc dân dụng của sách.",
+  "Activity.han": "Tên chữ Hán trong sách.",
+  "Activity.name": 'Tên tiếng Việt, ví dụ "Cưới gả".',
+  ActivityNote: "Sách nói gì về một việc trong ngày: nên, kiêng, và các sao đứng sau.",
+  "ActivityNote.han": "Tên chữ Hán trong sách.",
+  "ActivityNote.name": 'Tên tiếng Việt, ví dụ "Cưới gả".',
+  "ActivityNote.suitable": "Được ghi nên làm.",
+  "ActivityNote.avoid": "Được ghi kiêng.",
+  "ActivityNote.favour": "Các sao và dấu ngày (trực, can, chi) sách liệt kê là nên cho việc này.",
+  "ActivityNote.oppose": "Các sao và dấu ngày sách liệt kê là kiêng cho việc này.",
+  DayActivities: "Việc nên làm, việc kiêng và ghi chú từng việc, theo thứ tự trong sách.",
+  "DayActivities.suitable": "Việc nên làm.",
+  "DayActivities.avoid": "Việc kiêng.",
+  "DayActivities.notes": "Ghi chú cho cả 37 việc.",
+  dayActivities:
+    "Việc nên làm và việc kiêng trong 37 việc dân dụng của Khâm định Hiệp Kỷ Biện Phương Thư (1739), cân theo quy tắc của sách (quyển 10, 11). Mỗi việc kèm các sao tốt, xấu đứng sau.",
+  Taboo: "Ngày xấu trong tháng âm mà lịch vạn niên đánh dấu.",
+  dayOfficer:
+    "Trực của ngày: Kiến rơi vào ngày có địa chi trùng địa chi tháng tiết lệnh, nên ngày sang tháng tiết mới lặp lại trực hôm trước.",
+  dayMansion:
+    "Sao nhị thập bát tú của ngày. Chu kỳ 28 ngày khớp với tuần: Chủ nhật luôn là Phòng, Hư, Mão hoặc Tinh.",
+  soundElement:
+    "Nạp âm của một can chi, ví dụ của ngày (`soundElement(dayCanChi(day))`) hoặc mệnh theo năm sinh.",
+  clashingAges:
+    'Tuổi kỵ với ngày ("kỵ các tuổi" trong lịch): tuổi có chi lục xung với chi ngày mà can bị can ngày khắc, hoặc nạp âm bị nạp âm ngày khắc. Thường là hai tuổi.',
+  HarmoniousAges: "Tuổi hợp với ngày: một chi lục hợp và hai chi tam hợp.",
+  "HarmoniousAges.six": "Lục hợp, ví dụ Hợi cho ngày Dần.",
+  "HarmoniousAges.three": "Tam hợp, ví dụ Ngọ và Tuất cho ngày Dần.",
+  harmoniousAges:
+    'Tuổi hợp với ngày ("tuổi hợp" trong lịch): chi lục hợp với chi ngày và hai chi tam hợp với nó.',
+  travelDirections:
+    "Hướng xuất hành: Hỷ thần và Tài thần theo can ngày, Hạc thần theo can chi ngày.",
+  travelHours:
+    "Giờ xuất hành Lý Thuần Phong (Tiểu Lục Nhâm): đếm tháng, ngày, giờ âm từ Đại An. Tháng nhuận tính như tháng thường. Trả về 12 canh giờ từ Tý.",
+  dayTaboos:
+    "Các ngày xấu trong tháng âm: Tam nương, Nguyệt kỵ, Dương Công kỵ nhật và Nguyệt tận (ngày cuối tháng). Đa số ngày trả về mảng rỗng.",
 };
 
 /** Parameter text by `name.param`. */
@@ -118,6 +178,8 @@ export const PARAMS: Record<string, string> = {
 
 /** `@throws` text by its English original. */
 export const THROWS: Record<string, string> = {
+  "RangeError when `can`/`chi` are not a real pair (stem 0-9, branch 0-11, same parity)":
+    "RangeError khi `can`/`chi` không phải cặp hợp lệ (can 0-9, chi 0-11, cùng chẵn lẻ)",
   "RangeError when the day does not exist, is out of range, or the time zone is unknown":
     "RangeError khi ngày không tồn tại, ngoài phạm vi, hoặc múi giờ không hợp lệ",
   "RangeError when the day is out of range or `jd` is not an integer":

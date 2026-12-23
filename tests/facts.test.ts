@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 
 import {
   clashingAges,
+  dayBanhTo,
   harmoniousAges,
   dayMansion,
   dayTaboos,
@@ -240,5 +241,16 @@ test("travel hours pair Tý with Ngọ and count a leap month as its regular mon
   expect(hours[0]).toMatchObject({ chi: 0, start: 23, end: 1, lucky: false });
   expect(hours.filter((slot) => slot.lucky).map((slot) => slot.index % 2)).toEqual([
     0, 0, 0, 0, 0, 0,
+  ]);
+});
+
+test("Bành Tổ bách kỵ by the day's stem and branch", () => {
+  // 23/12/2026 is Tân Mùi (amlichchuan.com prints "Không nên làm tương").
+  const { stem, branch } = dayBanhTo("2026-12-23");
+  expect([stem.name, stem.han, branch.name, branch.han]).toEqual([
+    "Tân",
+    "辛不合醬主人不嘗",
+    "Mùi",
+    "未不服藥毒氣入腸",
   ]);
 });

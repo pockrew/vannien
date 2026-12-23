@@ -330,3 +330,60 @@ export const dayTaboos = (input: DateInput, options?: InputOptions): Taboo[] => 
   if (date.day === locate(date).days) out.push("Nguyệt tận");
   return out;
 };
+
+/** One line of Bành Tổ bách kỵ: what not to do on a stem or branch day. */
+export interface BanhToLine {
+  /** The line as almanacs print it, in Chinese characters. */
+  han: string;
+  /** Can or chi, e.g. "Giáp". */
+  name: string;
+  /** Plain Vietnamese, e.g. "Không mở kho, của cải hao tán". */
+  text: string;
+}
+
+// Bành Tổ bách kỵ, the stem lines then the branch lines (text as 6tail.cn prints it, in traditional
+// characters). Not in Hiệp Kỷ: almanacs print it as a saying, and it never changes a day's verdict.
+const BANH_TO: readonly [string, string][] = [
+  ["甲不開倉財物耗散", "Không mở kho, của cải hao tán"],
+  ["乙不栽植千株不長", "Không trồng cây, trồng nghìn gốc cũng không lớn"],
+  ["丙不修灶必見災殃", "Không sửa bếp, dễ gặp tai ương"],
+  ["丁不剃頭頭必生瘡", "Không cắt tóc, đầu dễ sinh nhọt"],
+  ["戊不受田田主不祥", "Không nhận ruộng, chủ ruộng không lành"],
+  ["己不破券二比並亡", "Không huỷ giấy tờ giao kèo, cả hai bên đều thiệt"],
+  ["庚不經絡織機虛張", "Không mắc khung cửi, cửi dệt bỏ không"],
+  ["辛不合醬主人不嘗", "Không làm tương, chủ nhà không được nếm"],
+  ["壬不泱水更難提防", "Không tháo nước, khó mà đề phòng"],
+  ["癸不詞訟理弱敵強", "Không kiện tụng, lý mình yếu, bên kia mạnh"],
+  ["子不問卜自惹禍殃", "Không xem bói, tự rước tai hoạ"],
+  ["丑不冠帶主不還鄉", "Không nhận chức, người đi khó về quê"],
+  ["寅不祭祀神鬼不嘗", "Không cúng tế, thần linh không hưởng"],
+  ["卯不穿井水泉不香", "Không đào giếng, nước không ngọt"],
+  ["辰不哭泣必主重喪", "Không khóc than, dễ có tang chồng tang"],
+  ["巳不遠行財物伏藏", "Không đi xa, của cải thất lạc"],
+  ["午不苫蓋屋主更張", "Không lợp nhà, chủ nhà phải làm lại"],
+  ["未不服藥毒氣入腸", "Không uống thuốc, độc khí vào ruột"],
+  ["申不安床鬼祟入房", "Không kê giường, ma quỷ vào phòng"],
+  ["酉不會客醉坐顛狂", "Không đãi khách, say sưa sinh chuyện"],
+  ["戌不吃犬作怪上床", "Không ăn thịt chó, sinh chuyện lạ"],
+  ["亥不嫁娶不利新郎", "Không cưới gả, bất lợi cho chú rể"],
+];
+
+const banhToLine = (index: number, name: string): BanhToLine => {
+  const [han, text] = at(BANH_TO, index);
+  return { han, name, text };
+};
+
+/**
+ * Bành Tổ bách kỵ of a day: the saying for its stem and the one for its branch. A saying, not a rule
+ * of Hiệp Kỷ: show it as such.
+ * @throws RangeError when the day does not exist or is out of range
+ */
+export const dayBanhTo = (
+  input: DateInput,
+  options?: InputOptions,
+): { stem: BanhToLine; branch: BanhToLine } => {
+  const jd = toJd(input, options);
+  const can = mod(jd + 9, 10);
+  const chi = dayChi(jd);
+  return { stem: banhToLine(can, at(CAN, can)), branch: banhToLine(10 + chi, at(CHI, chi)) };
+};

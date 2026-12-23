@@ -67,15 +67,18 @@ dayOfficer("2026-12-14").name; // "Khai" (6/11 Bính Ngọ, a Nhâm Tuất day)
 clashingAges("2026-12-14").map((age) => age.name); // ["Bính Thìn", "Giáp Thìn"]
 daySpirits("2026-12-14").lucky.map((s) => s.name); // ["Nguyệt Đức", "Thời Dương", "Sinh Khí"]
 dayActivities("2026-12-14").suitable[0]?.name; // "Cúng tế"
+nextGoodDay("Cưới gả", "2026-12-23", { birthYear: 1995 }); // the next day fit for a wedding, not kỵ that age
+ageOmens(1988, 2026).kimLau; // "Thê"
 ```
 
-| Area       | Functions                                                                                                             |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- |
-| Day facts  | `dayOfficer` (trực), `dayMansion` (28 tú), `soundElement(canChi)` (nạp âm), `dayTaboos` (Tam nương, …)                |
-| Ages       | `clashingAges` (kỵ tuổi), `harmoniousAges` (lục hợp, tam hợp)                                                         |
-| Travel     | `travelDirections` (Hỷ thần, Tài thần, Hạc thần), `travelHours` (giờ xuất hành Lý Thuần Phong)                        |
-| Spirits    | `daySpirits`: sao tốt (cát thần) and sao xấu (hung sát) of the day                                                    |
-| Activities | `dayActivities`: việc nên làm and việc kiêng among the book's 37 dân dụng activities, each with the spirits behind it |
+| Area       | Functions                                                                                                               |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Day facts  | `dayOfficer` (trực), `dayMansion` (28 tú), `soundElement(canChi)` (nạp âm), `dayTaboos` (Tam nương, …), `dayBanhTo`     |
+| Ages       | `clashingAges` (kỵ tuổi), `harmoniousAges` (lục hợp, tam hợp), `ageOmens(birthYear, year)` (Kim Lâu, Hoang Ốc, Tam Tai) |
+| Travel     | `travelDirections` (Hỷ thần, Tài thần, Hạc thần), `travelHours` (giờ xuất hành Lý Thuần Phong)                          |
+| Spirits    | `daySpirits`: sao tốt (cát thần) and sao xấu (hung sát) of the day                                                      |
+| Activities | `dayActivities`: việc nên làm and việc kiêng among the book's 37 dân dụng activities, each with the spirits behind it   |
+| Search     | `nextGoodDay(activity, from, { birthYear, within, skipTaboos })`: the next day nên for an activity                      |
 
 Sources and rules:
 
@@ -85,6 +88,10 @@ Sources and rules:
   weighs as kiêng.
 - Trực and sao tốt/xấu follow the solar-term month (tiết lệnh), as the book and xemlicham.com do.
 - Trực, 28 tú, kỵ tuổi, hướng xuất hành and giờ xuất hành match xemlicham.com; other sites disagree with it and each other.
+- Folk sayings, never part of a verdict: Bành Tổ bách kỵ (`dayBanhTo`, the text almanacs print) and Kim Lâu, Hoang Ốc,
+  Tam Tai (`ageOmens`, rules as Vietnamese almanacs state them; 2026 matches vtcnews.vn's table for 46 of 47 birth
+  years, the odd one being their own slip).
+- `nextGoodDay` takes the book's nên and kiêng, then skips taboo days and, with a birth year, the days kỵ that age.
 - Size: facts ≈ 7 KB gzip, `daySpirits` ≈ 9 KB, `dayActivities` ≈ 14 KB.
 
 ## Time zones

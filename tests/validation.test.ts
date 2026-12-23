@@ -164,6 +164,15 @@ const FUNCTIONS: Cases = {
   dayTaboos: [["input", (b) => almanac.dayTaboos(b)]],
   daySpirits: [["input", (b) => almanac.daySpirits(b)]],
   dayActivities: [["input", (b) => almanac.dayActivities(b)]],
+  dayBanhTo: [["input", (b) => almanac.dayBanhTo(b)]],
+  ageOmens: [
+    ["number", (b) => almanac.ageOmens(b, 2026)],
+    ["number", (b) => almanac.ageOmens(1990, b)],
+  ],
+  nextGoodDay: [
+    ["text", (b) => almanac.nextGoodDay(b, DAY)],
+    ["optionalInput", (b) => almanac.nextGoodDay("Cưới gả", b)],
+  ],
   luckyHours: [["input", (b) => main.luckyHours(b)]],
   lunar: [["optionalInput", (b) => chain.lunar(b)]],
   Lunar: [["input", (b) => new chain.Lunar(b)]],

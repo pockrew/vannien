@@ -69,6 +69,13 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
     (6/5 days per side, 16 in heaven).
   - Lý Thuần Phong: Tiểu Lục Nhâm, `(month + day + hour - 3) % 6`, leap month as its regular month.
   - Taboo days: Tam nương, Nguyệt kỵ, Dương Công kỵ nhật (13 fixed dates, also in a leap month), Nguyệt tận.
+  - Bành Tổ bách kỵ (2026-12-23): the 22 lines by the day's stem and branch, text as 6tail.cn prints it; a saying, it
+    never changes a verdict (as amlichchuan.com treats it).
+  - Kim Lâu, Hoang Ốc, Tam Tai (`src/ages.ts`, 2026-12-23): Vietnamese folk rules on tuổi mụ. Hoang Ốc counts the
+    tens from Nhất Cát, then the units (33 → Lục Hoang Ốc). vtcnews.vn's 2026 table agrees for 1957-2002; it marks
+    1956 (71) Hoang Ốc, which no stated rule gives.
+  - `nextGoodDay` (2026-12-23): the first day the book marks nên and not kiêng, minus taboo days and, with a birth
+    year, kỵ tuổi days. No hoàng đạo filter: the book's weighing already decides.
 - Day spirits (`src/spirits.ts`): the cát thần / hung sát list of Khâm định Hiệp Kỷ Biện Phương Thư quyển 10, rules
   from quyển 4-7 and 9, rule data kept as the book's characters. Months are solar-term months, as in the book and
   xemlicham; ngaydep uses lunar months and differs when the two disagree. Tests read the book's month tables (quyển

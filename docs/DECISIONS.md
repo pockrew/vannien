@@ -18,7 +18,9 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 
 ## Calendar and input
 
-- Time zone UTC+7 for every year (as Hồ Ngọc Đức's rules). Vietnam used UTC+8 rules before 1968; not modelled.
+- Time zone: UTC+7 from 1968-01-01, UTC+8 before (Vietnam followed the Chinese calendar until the North moved to UTC+7
+  for 1968; Tết Mậu Thân is 29/1/1968). Every day of 1900–1967 matches ICU's Chinese calendar. The South kept UTC+8 until
+  1975 (Tết 1968 on 30/1 there); not modelled. 0.3.0 changed 76 years of 1800–1967 (was UTC+7 like amlich.js).
 - Solar input: a `Date` or an ISO string with an offset is an instant, read as its calendar day in `{ timeZone }`
   (via `Intl`) or the local zone. `YYYY-MM-DD` and offset-less date-times name their day as is. Malformed or impossible
   strings throw. Tests run in 3 zones. Proleptic Gregorian.
@@ -38,8 +40,8 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
   `tests/year.test.ts` regenerates it from the precise ephemeris and round-trips every day. The table (1.1 KB gzip)
   buys speed, not bytes; years are cached after first use.
 - The table applies Hồ Ngọc Đức's rules to a precise ephemeris (astronomy-engine, a dev dependency for `gen:table` and
-  tests only). It differs from amlich.js in 8 of 400 years: 1938 (leap month 7, not 8) and one month start in 2072,
-  2085, 2130, 2150, 2159, 2198, 2199. Solar terms: the Meeus sun plus 24 generated day fixes, so every day in 1800–2199
+  tests only). From 1968 it differs from amlich.js in one month start in 2072, 2085, 2130, 2150, 2159, 2198,
+  2199; before 1968 amlich.js keeps UTC+7. Solar terms: the Meeus sun plus 24 generated day fixes, so every day in 1800–2199
   matches the precise ephemeris.
 - `src/ephemeris.ts` is written from Meeus, _Astronomical Algorithms_ (2nd ed.): ch. 25 sun, ch. 49 new moons with
   planetary terms, and Espenak & Meeus ΔT. It contains no amlich.js code. New moons are within 1 minute of

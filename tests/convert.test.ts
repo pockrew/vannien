@@ -17,6 +17,29 @@ test("uses Vietnam time (UTC+7): Tết dates that differ from the Chinese calend
   });
 });
 
+test("before 1968 follows the Chinese calendar (UTC+8): every day of 1900-1967 matches ICU", () => {
+  const chinese = new Intl.DateTimeFormat("en-u-ca-chinese", {
+    timeZone: "UTC",
+    month: "numeric",
+    day: "numeric",
+  });
+  const differing: string[] = [];
+  for (let t = Date.UTC(1900, 1, 1); t < Date.UTC(1968, 0, 1); t += 86_400_000) {
+    const iso = new Date(t).toISOString().slice(0, 10);
+    const parts = chinese.formatToParts(t);
+    const month = parts.find((part) => part.type === "month")?.value ?? "";
+    const day = Number(parts.find((part) => part.type === "day")?.value);
+    const ours = toLunar(iso);
+    if (ours.month !== parseInt(month) || ours.day !== day || ours.leap !== /bis/.test(month))
+      differing.push(iso);
+  }
+  expect(differing).toEqual([]);
+});
+
+test("1968 switches to UTC+7: Tết Mậu Thân on 29/1, as the North kept it", () => {
+  expect(toLunar("1968-01-29")).toEqual({ year: 1968, month: 1, day: 1, leap: false });
+});
+
 test("reads a Date by its local calendar day, and toDate gives local midnight", () => {
   expect(toLunar(new Date(2026, 1, 17, 23, 59))).toEqual({
     year: 2026,

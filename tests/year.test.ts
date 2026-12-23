@@ -24,7 +24,7 @@ test("Meeus fallback matches the table except where a new moon or term is near m
   const differing = years.filter(
     (year) => JSON.stringify(computeLunarYear(year)) !== JSON.stringify(lunarYear(year)),
   );
-  expect(differing).toEqual([1938, 1944, 1967, 2077, 2085, 2174, 2175]);
+  expect(differing).toEqual([1805, 1889, 1890, 2077, 2085, 2174, 2175]);
 });
 
 test("1938 repeats month 7 (precise ephemeris; low-precision ones say 8)", () => {

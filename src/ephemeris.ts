@@ -4,14 +4,20 @@
 
 /** Where new moons and the sun are; lets the calendar rules run on any ephemeris. */
 export interface Sky {
-  /** Day number (JDN, Vietnam time) of new moon `k`; 0 is the new moon of 2000-01-06. */
+  /** Day number (JDN, Vietnam calendar time, {@link zoneOfDay}) of new moon `k`; 0 is the new moon of 2000-01-06. */
   newMoonDay: (k: number) => number;
   /** Which of `parts` equal ecliptic arcs (0 at the March equinox) holds the sun at the midnight starting day `jdn`. */
   sunSection: (jdn: number, parts: number) => number;
 }
 
-/** Vietnam time zone in days (UTC+7). */
-const TIME_ZONE = 7 / 24;
+/** Day number of 1968-01-01: Vietnam's calendar moved from UTC+8 (the Chinese one) to UTC+7. */
+export const UTC7_FROM = 2439857;
+
+/** The calendar's time zone in days on day `jdn`: UTC+8 before 1968, UTC+7 since. */
+export const zoneOfDay = (jdn: number): number => (jdn < UTC7_FROM ? 8 : 7) / 24;
+
+/** The calendar's time zone in days at an instant (Julian date, UT). */
+export const zoneAt = (jd: number): number => zoneOfDay(Math.floor(jd + 0.5 + 7 / 24));
 const J2000 = 2451545;
 const RAD = Math.PI / 180;
 const sin = (degrees: number): number => Math.sin(degrees * RAD);
@@ -149,7 +155,10 @@ const newMoon = (k: number): number => {
   return toUniversal(jde);
 };
 
-const newMoonDay = (k: number): number => Math.floor(newMoon(k) + 0.5 + TIME_ZONE);
+const newMoonDay = (k: number): number => {
+  const jd = newMoon(k);
+  return Math.floor(jd + 0.5 + zoneAt(jd));
+};
 
 /** Number of the new moon nearest to a day number. */
 export const nearestNewMoon = (jdn: number): number =>
@@ -171,7 +180,7 @@ const sunLongitude = (jd: number): number => {
 
 /** `Sky.sunSection` of the Meeus ephemeris; exported alone so solar terms do not pull in the moon. */
 export const sunSection = (jdn: number, parts: number): number =>
-  Math.floor((sunLongitude(jdn - 0.5 - TIME_ZONE) / 360) * parts);
+  Math.floor((sunLongitude(jdn - 0.5 - zoneOfDay(jdn)) / 360) * parts);
 
 /** Meeus ephemeris: fast, within minutes of the precise one; used outside the built-in table. */
 export const meeusSky: Sky = { newMoonDay, sunSection };

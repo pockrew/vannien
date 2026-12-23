@@ -89,7 +89,7 @@ Sources and rules:
 
 ## Time zones
 
-The calendar is Vietnam's (UTC+7) everywhere; a solar day maps to the same lunar day on any machine.
+The calendar is Vietnam's (UTC+7; UTC+8 before 1968, as Vietnam then followed the Chinese calendar) everywhere; a solar day maps to the same lunar day on any machine.
 What depends on the zone is which day an instant is:
 
 | Input                                                                               | Day used                                                       |
@@ -123,11 +123,12 @@ useAstronomical(); // computes years 1–9999 with Meeus' algorithms (lower prec
 ```
 
 The fallback matches the table in 393 of its 400 years and drifts further from the present (ΔT is only
-extrapolated there). Vietnam followed the Chinese (UTC+8) calendar before 1968; dates before then use UTC+7 like amlich.js.
+extrapolated there). Before 1968 Vietnam followed the Chinese (UTC+8) calendar, and so does this library: every day of 1900–1967 matches
+ICU's Chinese calendar. The South kept UTC+8 until 1975; that is not modelled.
 
 ## Credits
 
-- Calendar rules (UTC+7, month 11 holds the winter solstice, the first month without a major term is leap) as
+- Calendar rules (UTC+7, UTC+8 before 1968, month 11 holds the winter solstice, the first month without a major term is leap) as
   described by Hồ Ngọc Đức.
 - Ephemeris written from Jean Meeus, _Astronomical Algorithms_ (2nd ed., 1998); ΔT from Espenak & Meeus (NASA).
 - The 1800–2199 table is generated with [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT), a

@@ -117,11 +117,11 @@ const en = {
   rangeText:
     "Lunar years 1800–2199 come from a built-in table computed with a precise ephemeris. Other years throw <code>RangeError</code> unless you opt in to the slower, less precise algorithms of Jean Meeus, which cover years 1–9999:",
   rangeNote:
-    "Dates before 1968 use UTC+7 like amlich.js, although Vietnam followed the UTC+8 calendar then.",
+    "Before 1968 Vietnam followed the Chinese calendar (UTC+8), and so do these dates: every day of 1900–1967 matches ICU's Chinese calendar.",
 
   timeZones: "Time zones",
   zonesIntro:
-    "The calendar is Vietnam's (UTC+7) on every machine. What depends on the zone is which day an instant is.",
+    "The calendar is Vietnam's (UTC+7, UTC+8 before 1968) on every machine. What depends on the zone is which day an instant is.",
   zoneRows: [
     [
       "<code>Date</code>, ISO string with offset (<code>2026-02-16T20:00:00Z</code>)",
@@ -247,11 +247,12 @@ const vi: Strings = {
   rangeTitle: "Phạm vi và độ chính xác",
   rangeText:
     "Năm âm 1800–2199 lấy từ bảng có sẵn, tính bằng lịch thiên văn chính xác. Năm khác ném <code>RangeError</code>, trừ khi bạn bật thuật toán của Jean Meeus (chậm hơn, kém chính xác hơn, cho năm 1–9999):",
-  rangeNote: "Ngày trước 1968 dùng UTC+7 như amlich.js, dù khi đó Việt Nam theo lịch UTC+8.",
+  rangeNote:
+    "Trước 1968 Việt Nam theo lịch Trung Quốc (UTC+8), thư viện cũng vậy: mọi ngày 1900–1967 khớp lịch Trung Quốc của ICU.",
 
   timeZones: "Múi giờ",
   zonesIntro:
-    "Lịch luôn là lịch Việt Nam (UTC+7) trên mọi máy. Múi giờ chỉ quyết định một thời điểm rơi vào ngày nào.",
+    "Lịch luôn là lịch Việt Nam (UTC+7, UTC+8 trước 1968) trên mọi máy. Múi giờ chỉ quyết định một thời điểm rơi vào ngày nào.",
   zoneRows: [
     [
       "<code>Date</code>, chuỗi ISO có offset (<code>2026-02-16T20:00:00Z</code>)",

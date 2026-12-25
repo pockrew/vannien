@@ -4,7 +4,7 @@
 
 /** Where new moons and the sun are; lets the calendar rules run on any ephemeris. */
 export interface Sky {
-  /** Day number (JDN, Vietnam time: UTC+7, UTC+8 before 1968) of new moon `k`; 0 is the new moon of 2000-01-06. */
+  /** Day number (JDN, Vietnam time: UTC+7, UTC+8 before 1968, Beijing mean time before 1929) of new moon `k`; 0 is the new moon of 2000-01-06. */
   newMoonDay: (k: number) => number;
   /** Which of `parts` equal ecliptic arcs (0 at the March equinox) holds the sun at the midnight starting day `jdn`. */
   sunSection: (jdn: number, parts: number) => number;
@@ -13,8 +13,12 @@ export interface Sky {
 /** Day number of 1968-01-01: Vietnam's calendar moved from UTC+8 (the Chinese one) to UTC+7. */
 export const UTC7_FROM = 2439857;
 
-/** The calendar's time zone in days on day `jdn`: UTC+8 before 1968, UTC+7 since. */
-export const zoneOfDay = (jdn: number): number => (jdn < UTC7_FROM ? 8 : 7) / 24;
+/** Day number of 1929-01-01: the Chinese calendar moved from Beijing mean time (UTC+7:46) to UTC+8. */
+const UTC8_FROM = 2425613;
+
+/** The calendar's time zone in days on day `jdn`: UTC+7 since 1968, before that the Chinese calendar's. */
+export const zoneOfDay = (jdn: number): number =>
+  jdn < UTC8_FROM ? 116.4 / 360 : (jdn < UTC7_FROM ? 8 : 7) / 24;
 
 /** The calendar's time zone in days at an instant (Julian date, UT). */
 export const zoneAt = (jd: number): number => zoneOfDay(Math.floor(jd + 0.5 + 7 / 24));

@@ -18,16 +18,9 @@ the Vietnamese calendar. A calendar computed for another time zone can start a m
 ## Calendar and input
 
 - Time zone: UTC+7 from 1968-01-01 (Quyết định 121-CP, 8/8/1967: official time and the lunar calendar at UTC+7; Tết Mậu
-  Thân is 29/1/1968), UTC+8 before. The South kept UTC+8 until 1975 (Tết 1968 on 30/1 there); not modelled. 0.3.0
-  changed 76 years of 1800–1967 (was UTC+7).
-- Before 1968 the table is a computation, not a record (checked 2026-12-25):
-  - 1800–1812: the court used the Vạn Toàn calendar, on the Ming Đại Thống method. Not modelled.
-  - 1813–1945: the Hiệp Kỷ calendar, computed in Huế with the Qing method, so close to the Chinese calendar but not a
-    copy (Tạp chí Hán Nôm 6/2025, p. 43-44). No open data set of its month starts found.
-  - 1946–1967: no source found yet for how the printed calendars were made.
-  - The Chinese calendar itself used the Beijing meridian (UTC+7:46) until 1928, not UTC+8: Tết 1916 was printed as
-    3/2/1916, the table gives 4/2; months also start a day late in 11/1914 and 11/1920.
-  - Open: fill those years from published calendars instead of computing them. The table format can already hold them.
+  Thân is 29/1/1968); UTC+8 in 1929–1967; Beijing mean time (UTC+7:46) before. The South kept UTC+8 until 1975 (Tết
+  1968 on 30/1 there); not modelled.
+- Years before 1968 hold the calendar in use, not only the rules (`scripts/recorded-year.ts`, see Sources).
 - Solar input: a `Date` or an ISO string with an offset is an instant, read as its calendar day in `{ timeZone }`
   (via `Intl`) or the local zone. `YYYY-MM-DD` and offset-less date-times name their day as is. Malformed or impossible
   strings throw. Tests run in 3 zones. Proleptic Gregorian.
@@ -44,18 +37,38 @@ the Vietnamese calendar. A calendar computed for another time zone can start a m
 ## Table and accuracy
 
 - Table: 4 chars/year in a base64 alphabet, 22 bits = month lengths (13) + leap month (4) + Tết offset from Jan 20 (5).
-  `tests/year.test.ts` regenerates it from the precise ephemeris and round-trips every day. The table (1.1 KB gzip)
+  `tests/year.test.ts` regenerates it (`scripts/recorded-year.ts`) and round-trips every day. The table (1.1 KB gzip)
   buys speed, not bytes; years are cached after first use.
-- The table applies the calendar rules (README, Credits) to a precise ephemeris (astronomy-engine, a dev dependency for
-  `gen:table` and tests only). Month starts within a minute or two of midnight are the ones another ephemeris may place a
-  day apart. Solar terms: the Meeus sun plus 24 generated day fixes, so every day in 1800–2199
+- From 1912 the table applies the calendar rules (README, Credits) to a precise ephemeris (astronomy-engine, a dev
+  dependency for `gen:table` and tests only). Month starts within a minute or two of midnight are the ones another
+  ephemeris may place a day apart. Solar terms: the Meeus sun plus 19 generated day fixes, so every day in 1800–2199
   matches the precise ephemeris.
 - `src/ephemeris.ts` is written from Meeus, _Astronomical Algorithms_ (2nd ed.): ch. 25 sun, ch. 49 new moons with
   planetary terms, and Espenak & Meeus ΔT. New moons are within 1 minute of
-  the precise ephemeris in 1800–2200, the sun within 15. The fallback matches the table in 393 of 400 years; the
-  other 7 hinge on a new moon or term under a minute from midnight.
+  the precise ephemeris in 1800–2200, the sun within 15. The fallback matches the table in 374 of 400 years;
+  20 of the others are recorded years before 1912, 6 hinge on a new moon or term next to midnight.
 - A truncated VSOP87 sun cut term fixes to 5 but cost ~1.2 KB gzip and changed no month, so it was dropped. Revisit if
   solar terms after 2199 need it.
+
+## Sources of the years before 1968
+
+| Years     | Calendar in use                        | In the table                                                                 |
+| --------- | -------------------------------------- | ---------------------------------------------------------------------------- |
+| 1800–1801 | country divided; two calendars         | the printed Chinese calendar                                                 |
+| 1802–1812 | Vạn Toàn, on the Ming Đại Thống method | reconstructed with that method (`scripts/datong.ts`)                         |
+| 1813–1945 | Hiệp Kỷ, computed in Huế, Qing method  | the printed Chinese calendar: 13 months of 1813–1911 differ from computation |
+| 1946–1967 | the Chinese calendar                   | the rules at UTC+8                                                           |
+
+- Vạn Toàn: leap months 1/1803, 8/1805, 6/1808, 2/1811, the four years in which Vietnamese studies say it parted from the
+  Qing calendar (2/1803, 6/1805, 5/1808, 3/1811). The method gives 759 of the 767 month starts recorded for 1583–1644
+  and every dated entry of the Nguyễn annals tried: leap 1/1803, 9/1803, leap 8/1805, days in 1802, 1804 and 1807. The
+  leap months of 1808 and 1811 were not read in the annals.
+- Hiệp Kỷ is said to differ from the Chinese calendar in four month starts over its 133 years; no source found names
+  them, so those months may be a day off.
+- Printed Chinese calendar: a published table of 1800–1928, checked in full against the computation at the Beijing
+  meridian, and for ten years between 1902 and 1926 against the Hong Kong Observatory's tables. All 13 differing months
+  have a new moon within 19 minutes of midnight.
+- 1946–1967: no printed Vietnamese calendar was checked month by month.
 
 ## Rules
 

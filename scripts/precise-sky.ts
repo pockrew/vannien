@@ -10,7 +10,7 @@ const meanNewMoon = (k: number): number => 2451550.09766 + 29.530588861 * k;
 
 const newMoonDays = new Map<number, number>();
 
-/** Precise sky in Vietnam calendar time (UTC+8 before 1968, UTC+7 since). Slow; for the table only. */
+/** Precise sky in Vietnam calendar time (`zoneOfDay`). Slow; for the table only. */
 export const preciseSky: Sky = {
   newMoonDay: (k) => {
     const cached = newMoonDays.get(k);

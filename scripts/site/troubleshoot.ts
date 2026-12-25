@@ -365,8 +365,8 @@ toLunar("2026-02-17"); // { year: 2026, month: 1, day: 1, leap: false }`,
       vi: "Các lịch có thể lệch nhau khi tính theo múi giờ khác (Tết 1985 và 2007 rơi vào ngày khác nếu tính theo UTC+8), khi trăng mới rơi sát nửa đêm, hoặc khi dùng quy tắc khác cho các năm trước 1968.",
     },
     fix: {
-      en: "Check which time zone and period the other calendar uses. This library uses UTC+7, and UTC+8 before 1968; see Range and accuracy.",
-      vi: "Xem lịch kia dùng múi giờ nào và áp dụng cho giai đoạn nào. Thư viện này dùng UTC+7, trước 1968 dùng UTC+8; xem Phạm vi và độ chính xác.",
+      en: "Check which time zone and period the other calendar uses. This library uses UTC+7 from 1968 and the calendars in use before that; see Range and accuracy.",
+      vi: "Xem lịch kia dùng múi giờ nào và áp dụng cho giai đoạn nào. Thư viện này dùng UTC+7 từ năm 1968, trước đó theo lịch đang dùng thời ấy; xem Phạm vi và độ chính xác.",
     },
   },
 ];

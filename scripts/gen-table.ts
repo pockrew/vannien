@@ -1,17 +1,17 @@
-// Regenerates src/table.ts with the calendar rules on a precise ephemeris. Run: bun run gen:table
-import { computeLunarYear } from "#src/astro.ts";
+// Regenerates src/table.ts: recorded calendars, then the rules on a precise ephemeris. Run: bun run gen:table
 import { meeusSky } from "#src/ephemeris.ts";
 import { jdFromSolar } from "#src/jd.ts";
 import { encodeYear } from "#src/year.ts";
 
 import { preciseSky } from "./precise-sky.ts";
+import { recordedYear } from "./recorded-year.ts";
 
 const FIRST = 1800;
 const LAST = 2199;
 
 // 1. Year layouts.
 const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
-const table = years.map((year) => encodeYear(computeLunarYear(year, preciseSky))).join("");
+const table = years.map((year) => encodeYear(recordedYear(year))).join("");
 
 // 2. Days whose solar term (at the end of the day) the Meeus sun gets wrong: 4 base-36 chars
 //    of day offset from TERM_BASE, then the precise term index as 1 base-36 char.

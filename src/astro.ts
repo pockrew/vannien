@@ -42,7 +42,7 @@ const labelMonths = (sky: Sky, from: number, to: number): LabelledMonth[] => {
 const isTet = (month: LabelledMonth): boolean => month.month === 1 && !month.leap;
 
 /**
- * Computes a lunar year's layout from sun and moon positions with the Vietnamese calendar's rules (UTC+7; UTC+8 before 1968).
+ * Computes a lunar year's layout from sun and moon positions with the Vietnamese calendar's rules (UTC+7; UTC+8 before 1968, Beijing mean time before 1929).
  * @param sky - ephemeris; the built-in table was generated with a precise one
  * Limited to years 1-9999: the ephemeris drifts further out, and functions that walk year by year
  * (`addMonths`, `differenceInMonths`) must stay bounded on untrusted input.

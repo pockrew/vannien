@@ -115,13 +115,13 @@ const en = {
   sample: (date: string): string => `For ${date}`,
   rangeTitle: "Range and accuracy",
   rangeText:
-    "Lunar years 1800–2199 come from a built-in table computed with a precise ephemeris. Other years throw <code>RangeError</code> unless you opt in to a slower approximate calculation, which covers years 1–9999:",
+    "Lunar years 1800–2199 come from a built-in table. Other years throw <code>RangeError</code> unless you opt in to a slower approximate calculation, which covers years 1–9999:",
   rangeNote:
-    "From 1968 the table follows the rules of Vietnam's official calendar (UTC+7). Earlier years are computed at UTC+8, while the calendars printed then were made by other methods, so a day in an old document can differ, most often in the 19th century.",
+    "From 1968 the table follows the rules of Vietnam's official calendar (UTC+7), computed with a precise ephemeris. Earlier years follow the calendar in use then: the Chinese calendar as printed (1813–1967) and the Vạn Toàn calendar (1802–1812), reconstructed with its own method. The calendar made in Huế before 1945 differed in a few months that no source found so far names.",
 
   timeZones: "Time zones",
   zonesIntro:
-    "The calendar is Vietnam's (UTC+7, UTC+8 before 1968) on every machine. What depends on the zone is which day an instant is.",
+    "The calendar is Vietnam's on every machine. What depends on the zone is which day an instant is.",
   zoneRows: [
     [
       "<code>Date</code>, ISO string with offset (<code>2026-02-16T20:00:00Z</code>)",
@@ -133,7 +133,7 @@ const en = {
   zonesOutro:
     'Servers answering for Vietnam should pass <code>{ timeZone: "Asia/Ho_Chi_Minh" }</code> or call <code>today("Asia/Ho_Chi_Minh")</code>.',
   footer:
-    "MIT licensed · Lunar years 1800–2199 come from a precise ephemeris; other years via <code>@pockrew/vannien/astro</code>.",
+    "MIT licensed · Lunar years 1800–2199 are built in; other years via <code>@pockrew/vannien/astro</code>.",
 };
 
 export type Strings = typeof en;
@@ -246,13 +246,13 @@ const vi: Strings = {
   sample: (date) => `Với ${date}`,
   rangeTitle: "Phạm vi và độ chính xác",
   rangeText:
-    "Năm âm 1800–2199 lấy từ bảng có sẵn, tính bằng lịch thiên văn chính xác. Năm khác ném <code>RangeError</code>, trừ khi bạn bật cách tính gần đúng (chậm hơn, cho năm 1–9999):",
+    "Năm âm 1800–2199 lấy từ bảng có sẵn. Năm khác ném <code>RangeError</code>, trừ khi bạn bật cách tính gần đúng (chậm hơn, cho năm 1–9999):",
   rangeNote:
-    "Từ 1968, bảng theo quy tắc lịch chính thức của Việt Nam (UTC+7). Các năm trước đó được tính theo UTC+8, còn lịch in thời đó làm theo cách khác, nên ngày ghi trong giấy tờ cũ có thể lệch, thường gặp nhất ở thế kỷ 19.",
+    "Từ 1968, bảng theo quy tắc lịch chính thức của Việt Nam (UTC+7), tính bằng lịch thiên văn chính xác. Các năm trước đó theo lịch đang dùng thời ấy: lịch Trung Quốc đã in (1813–1967) và lịch Vạn Toàn (1802–1812), dựng lại theo đúng phép tính của lịch này. Lịch do Huế soạn trước 1945 lệch vài tháng mà chưa có tài liệu nào nêu rõ là tháng nào.",
 
   timeZones: "Múi giờ",
   zonesIntro:
-    "Lịch luôn là lịch Việt Nam (UTC+7, UTC+8 trước 1968) trên mọi máy. Múi giờ chỉ quyết định một thời điểm rơi vào ngày nào.",
+    "Lịch luôn là lịch Việt Nam trên mọi máy. Múi giờ chỉ quyết định một thời điểm rơi vào ngày nào.",
   zoneRows: [
     [
       "<code>Date</code>, chuỗi ISO có offset (<code>2026-02-16T20:00:00Z</code>)",
@@ -264,7 +264,7 @@ const vi: Strings = {
   zonesOutro:
     'Server phục vụ người dùng Việt Nam nên truyền <code>{ timeZone: "Asia/Ho_Chi_Minh" }</code> hoặc gọi <code>today("Asia/Ho_Chi_Minh")</code>.',
   footer:
-    "Giấy phép MIT · Năm âm lịch 1800–2199 tính từ lịch thiên văn chính xác; các năm khác dùng <code>@pockrew/vannien/astro</code>.",
+    "Giấy phép MIT · Có sẵn năm âm lịch 1800–2199; các năm khác dùng <code>@pockrew/vannien/astro</code>.",
 };
 
 export const STRINGS: Record<Lang, Strings> = { en, vi };

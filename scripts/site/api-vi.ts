@@ -95,10 +95,10 @@ export const SUMMARY: Record<string, string> = {
   lunar:
     "Bọc một ngày thành `Lunar` để gọi nối chuỗi; mặc định là lúc này, đọc theo `options.timeZone` hoặc múi giờ máy.",
   computeLunarYear:
-    "Tính cấu trúc một năm âm từ vị trí mặt trời và mặt trăng theo quy tắc âm lịch Việt Nam (UTC+7; UTC+8 trước 1968). Chỉ nhận năm 1–9999: xa hơn thì lịch thiên văn sai lệch, và các hàm duyệt từng năm (`addMonths`, `differenceInMonths`) phải có giới hạn với dữ liệu không tin cậy.",
+    "Tính cấu trúc một năm âm từ vị trí mặt trời và mặt trăng theo quy tắc âm lịch Việt Nam (UTC+7; trước 1968 là UTC+8, trước 1929 là giờ trung bình Bắc Kinh). Chỉ nhận năm 1–9999: xa hơn thì lịch thiên văn sai lệch, và các hàm duyệt từng năm (`addMonths`, `differenceInMonths`) phải có giới hạn với dữ liệu không tin cậy.",
   Sky: "Vị trí trăng mới và mặt trời; cho phép chạy quy tắc lịch trên bất kỳ bộ lịch thiên văn (ephemeris) nào.",
   "Sky.newMoonDay":
-    "Số ngày Julius (giờ Việt Nam: UTC+7, UTC+8 trước 1968) của lần trăng mới thứ `k`; 0 là trăng mới ngày 2000-01-06.",
+    "Số ngày Julius (giờ Việt Nam: UTC+7; trước 1968 là UTC+8, trước 1929 là giờ trung bình Bắc Kinh) của lần trăng mới thứ `k`; 0 là trăng mới ngày 2000-01-06.",
   "Sky.sunSection":
     "Mặt trời nằm ở cung nào trong `parts` cung hoàng đạo bằng nhau (0 tại xuân phân) vào nửa đêm đầu ngày `jdn`.",
   LunarYear: "Bố cục tháng của một năm âm.",

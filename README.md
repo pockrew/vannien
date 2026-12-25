@@ -102,7 +102,7 @@ Sources and rules:
 
 ## Time zones
 
-The calendar is Vietnam's (UTC+7; computed at UTC+8 before 1968) everywhere; a solar day maps to the same lunar day on any machine. What depends on the zone is which day an instant is:
+The calendar is Vietnam's (UTC+7; UTC+8 before 1968) everywhere; a solar day maps to the same lunar day on any machine. What depends on the zone is which day an instant is:
 
 | Input                                                                               | Day used                                                       |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -122,12 +122,19 @@ gets the day before. Also: `today("Asia/Ho_Chi_Minh")`, `lunar(input, { timeZone
 
 ## Accuracy and range
 
-Lunar years 1800–2199 come from a built-in table computed with a precise ephemeris. From 1968, when UTC+7 became
-Vietnam's official time, it follows the rules of the official calendar. Years before 1968 are computed at UTC+8. The
-calendars printed in those years were made by other methods, so a day in an old document can differ, most often in the
-19th century. Solar terms cover every day in 1800–2199.
+Lunar years 1800–2199 come from a built-in table. Solar terms cover every day of those years.
 
-Version 0.3.0 changed years before 1968 from UTC+7 to UTC+8; lunar dates of those years computed by 0.2.0 may differ.
+| Years     | Source                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------- |
+| 1968–2199 | rules of the official calendar at UTC+7, on a precise ephemeris                                           |
+| 1929–1967 | the same rules at UTC+8, as the Chinese calendar Vietnam followed                                         |
+| 1813–1928 | the printed Chinese calendar; the Hiệp Kỷ calendar of Huế differed from it in a few months not identified |
+| 1802–1812 | the Vạn Toàn calendar, reconstructed with its method and checked against dated entries of the annals      |
+| 1800–1801 | the printed Chinese calendar; the country was divided and used two calendars                              |
+
+The South kept UTC+8 until 1975, so a few of its months between 1968 and 1975 start a day later (Tết 1968: 30/1).
+
+Version 0.3.0 changed years before 1968, which 0.2.0 computed at UTC+7; some of their lunar dates differ.
 
 Other years throw `RangeError` unless you opt in:
 
@@ -136,8 +143,7 @@ import { useAstronomical } from "@pockrew/vannien/astro";
 useAstronomical(); // computes years 1–9999 with Meeus' algorithms (lower precision)
 ```
 
-The fallback matches the table in 393 of its 400 years and drifts further from the present (ΔT is only
-extrapolated there).
+The fallback computes by today's rules only: it matches the table in 374 of its 400 years (the others are mostly before 1912) and drifts further from the present (ΔT is only extrapolated there).
 
 ## Credits
 

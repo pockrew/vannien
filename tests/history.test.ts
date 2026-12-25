@@ -3,7 +3,9 @@ import { expect, test } from "bun:test";
 
 import { leapMonth } from "#src/calc.ts";
 import { dayCanChi } from "#src/canchi.ts";
-import { toLunar, toSolar } from "#src/convert.ts";
+import { toSolar } from "#src/convert.ts";
+
+import { CHINESE_YEARS } from "./fixtures/chinese-years.ts";
 
 const day = (year: number, month: number, date: number, leap = false): string => {
   const solar = toSolar({ year, month, day: date, leap });
@@ -68,21 +70,16 @@ test("before 1929 the day starts at Beijing mean time: Tết 1896 and 1916", () 
 });
 
 test("month starts of 1900-1967 are those of the Chinese calendar at UTC+8, but for three", () => {
-  const chinese = new Intl.DateTimeFormat("en-u-ca-chinese", {
-    timeZone: "UTC",
-    month: "numeric",
-    day: "numeric",
-  });
   const differing: string[] = [];
-  for (let t = Date.UTC(1900, 1, 1); t < Date.UTC(1968, 0, 1); t += 86_400_000) {
-    const iso = new Date(t).toISOString().slice(0, 10);
-    const ours = toLunar(iso);
-    if (ours.day !== 1) continue;
-    const parts = chinese.formatToParts(t);
-    const month = parts.find((part) => part.type === "month")?.value ?? "";
-    const date = Number(parts.find((part) => part.type === "day")?.value);
-    if (ours.month !== parseInt(month) || date !== 1 || ours.leap !== /bis/.test(month))
-      differing.push(iso);
-  }
+  CHINESE_YEARS.forEach(([tet, leapMonth, lengths], i) => {
+    let time = Date.parse(tet);
+    [...lengths].forEach((long, index) => {
+      const leap = leapMonth > 0 && index === leapMonth;
+      const month = leapMonth > 0 && index >= leapMonth ? index : index + 1;
+      const ours = day(1900 + i, month, 1, leap);
+      if (ours !== new Date(time).toISOString().slice(0, 10)) differing.push(ours);
+      time += (long === "1" ? 30 : 29) * 86_400_000;
+    });
+  });
   expect(differing).toEqual(["1914-11-17", "1916-02-03", "1920-11-10"]);
 });

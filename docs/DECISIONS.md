@@ -3,9 +3,8 @@
 Goal: the lightest Vietnamese lunar calendar for JS/TS that works as a full date library (convert, arithmetic,
 compare, can chi, solar terms, format). Zero runtime dependencies, ESM only, tree-shakable.
 
-Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up day information. Lunar arithmetic
-(add/diff/startOf), leap-aware month math and token formatting were missing. Chinese calendars (`lunar-javascript`,
-`Intl` `chinese`) use UTC+8, so some dates differ (e.g. Tết 1985, 2007).
+Why: an app needs lunar arithmetic (add/diff/startOf), leap-aware month math and token formatting next to conversion, on
+the Vietnamese calendar. A calendar computed for another time zone can start a month a day apart (e.g. Tết 1985, 2007).
 
 ## Decided
 
@@ -18,9 +17,17 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 
 ## Calendar and input
 
-- Time zone: UTC+7 from 1968-01-01, UTC+8 before (Vietnam followed the Chinese calendar until the North moved to UTC+7
-  for 1968; Tết Mậu Thân is 29/1/1968). Every day of 1900–1967 matches ICU's Chinese calendar. The South kept UTC+8 until
-  1975 (Tết 1968 on 30/1 there); not modelled. 0.3.0 changed 76 years of 1800–1967 (was UTC+7 like amlich.js).
+- Time zone: UTC+7 from 1968-01-01 (Quyết định 121-CP, 8/8/1967: official time and the lunar calendar at UTC+7; Tết Mậu
+  Thân is 29/1/1968), UTC+8 before. The South kept UTC+8 until 1975 (Tết 1968 on 30/1 there); not modelled. 0.3.0
+  changed 76 years of 1800–1967 (was UTC+7).
+- Before 1968 the table is a computation, not a record (checked 2026-12-25):
+  - 1800–1812: the court used the Vạn Toàn calendar, on the Ming Đại Thống method. Not modelled.
+  - 1813–1945: the Hiệp Kỷ calendar, computed in Huế with the Qing method, so close to the Chinese calendar but not a
+    copy (Tạp chí Hán Nôm 6/2025, p. 43-44). No open data set of its month starts found.
+  - 1946–1967: no source found yet for how the printed calendars were made.
+  - The Chinese calendar itself used the Beijing meridian (UTC+7:46) until 1928, not UTC+8: Tết 1916 was printed as
+    3/2/1916, the table gives 4/2; months also start a day late in 11/1914 and 11/1920.
+  - Open: fill those years from published calendars instead of computing them. The table format can already hold them.
 - Solar input: a `Date` or an ISO string with an offset is an instant, read as its calendar day in `{ timeZone }`
   (via `Intl`) or the local zone. `YYYY-MM-DD` and offset-less date-times name their day as is. Malformed or impossible
   strings throw. Tests run in 3 zones. Proleptic Gregorian.
@@ -39,13 +46,13 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 - Table: 4 chars/year in a base64 alphabet, 22 bits = month lengths (13) + leap month (4) + Tết offset from Jan 20 (5).
   `tests/year.test.ts` regenerates it from the precise ephemeris and round-trips every day. The table (1.1 KB gzip)
   buys speed, not bytes; years are cached after first use.
-- The table applies Hồ Ngọc Đức's rules to a precise ephemeris (astronomy-engine, a dev dependency for `gen:table` and
-  tests only). From 1968 it differs from amlich.js in one month start in 2072, 2085, 2130, 2150, 2159, 2198,
-  2199; before 1968 amlich.js keeps UTC+7. Solar terms: the Meeus sun plus 24 generated day fixes, so every day in 1800–2199
+- The table applies the calendar rules (README, Credits) to a precise ephemeris (astronomy-engine, a dev dependency for
+  `gen:table` and tests only). Month starts within a minute or two of midnight are the ones another ephemeris may place a
+  day apart. Solar terms: the Meeus sun plus 24 generated day fixes, so every day in 1800–2199
   matches the precise ephemeris.
 - `src/ephemeris.ts` is written from Meeus, _Astronomical Algorithms_ (2nd ed.): ch. 25 sun, ch. 49 new moons with
-  planetary terms, and Espenak & Meeus ΔT. It contains no amlich.js code. New moons are within 1 minute of
-  astronomy-engine in 1800–2200, the low-accuracy sun within 15. The fallback matches the table in 393 of 400 years; the
+  planetary terms, and Espenak & Meeus ΔT. New moons are within 1 minute of
+  the precise ephemeris in 1800–2200, the sun within 15. The fallback matches the table in 393 of 400 years; the
   other 7 hinge on a new moon or term under a minute from midnight.
 - A truncated VSOP87 sun cut term fixes to 5 but cost ~1.2 KB gzip and changed no month, so it was dropped. Revisit if
   solar terms after 2199 need it.
@@ -60,37 +67,36 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 - Anniversary (sinh nhật âm, giỗ): always in the regular month, even for a leap-month date; day 30 → 29 in a 29-day month.
 - Day star (hoàng đạo/hắc đạo): 12-star cycle anchored on the solar-term month (tiết lệnh, from Lập xuân), not the
   lunar month. Giờ hoàng đạo use the same cycle anchored on the day branch.
-- Almanac facts (`src/facts.ts`, entry `@pockrew/vannien/almanac`), checked against xemlicham.com for 13 days in 2023-2026:
+- Almanac facts (`src/facts.ts`, entry `@pockrew/vannien/almanac`), checked against published almanac pages for 13 days in 2023-2026 (sources in the tests):
   - Trực: Kiến on the day whose branch is the solar-term month's, so a new tiết month repeats the trực.
   - 28 tú: fixed to the week (JD 2461389, 2026-12-14, is Tâm). Kiết/hung as the classic list.
   - Kỵ tuổi: the clashing branch with the stem the day's stem overcomes, plus the age whose nạp âm the day's
-    overcomes. Other "tuổi xung" lists in the wild disagree; this one matches the printed "kỵ các tuổi".
-  - Hỷ thần by stem mod 5, Tài thần by stem (Vietnamese table, not lunar-javascript's), Hạc thần from Kỷ Dậu
+    overcomes. Almanacs use several "tuổi xung" lists; this one is the printed "kỵ các tuổi".
+  - Hỷ thần by stem mod 5, Tài thần by stem (Vietnamese table), Hạc thần from Kỷ Dậu
     (6/5 days per side, 16 in heaven).
   - Lý Thuần Phong: Tiểu Lục Nhâm, `(month + day + hour - 3) % 6`, leap month as its regular month.
   - Taboo days: Tam nương, Nguyệt kỵ, Dương Công kỵ nhật (13 fixed dates, also in a leap month), Nguyệt tận.
-  - Bành Tổ bách kỵ (2026-12-23): the 22 lines by the day's stem and branch, text as 6tail.cn prints it; a saying, it
-    never changes a verdict (as amlichchuan.com treats it).
+  - Bành Tổ bách kỵ (2026-12-23): the 22 lines by the day's stem and branch, text as almanacs print it; a saying, it never
+    changes a verdict.
   - Kim Lâu, Hoang Ốc, Tam Tai (`src/ages.ts`, 2026-12-23): Vietnamese folk rules on tuổi mụ. Hoang Ốc counts the
-    tens from Nhất Cát, then the units (33 → Lục Hoang Ốc). vtcnews.vn's 2026 table agrees for 1957-2002; it marks
-    1956 (71) Hoang Ốc, which no stated rule gives.
+    tens from Nhất Cát, then the units (33 → Lục Hoang Ốc). Checked against a published 2026 table for
+    birth years 1957-2002.
   - `nextGoodDay` (2026-12-23): the first day the book marks nên and not kiêng, minus taboo days and, with a birth
     year, kỵ tuổi days. No hoàng đạo filter: the book's weighing already decides.
 - Day spirits (`src/spirits.ts`): the cát thần / hung sát list of Khâm định Hiệp Kỷ Biện Phương Thư quyển 10, rules
-  from quyển 4-7 and 9, rule data kept as the book's characters. Months are solar-term months, as in the book and
-  xemlicham; ngaydep uses lunar months and differs when the two disagree. Tests read the book's month tables (quyển
+  from quyển 4-7 and 9, rule data kept as the book's characters. Months are solar-term months, as in the book; an
+  almanac that uses lunar months differs when the two disagree. Tests read the book's month tables (quyển
   20-31, fixture from Wikisource): 12 headers over 120 days each and ~675 printed day rows (trực,
   bảo/nghĩa/chế/chuyên/phạt, nạp âm order). Not computed (owner decision 2026-12-17): trường/đoản tinh, phục xã,
   huyền/vọng. Khí vãng vong counts N days after the term day (+N); the book does not show a worked example. Where the
   book's notes (án, Khảo nguyên) correct the older Lịch lệ text, the correction wins: Bát phong, Địa nang (23 of 48
-  characters miscopied), Phục nhật (one stem a month). lunar-javascript (test-only, in a sandbox, not a dependency)
-  agrees on all 720 month × can chi cells for the spirits both compute, apart from slips in its table.
+  characters miscopied), Phục nhật (one stem a month). An independent table (used only for testing, not a dependency) agrees on all 720 month ×
+  can chi cells for the spirits both compute, apart from a few cells where the book decides.
 - Activities (`src/activities.ts`, owner decision 2026-12-14: two layers): the 37 dân dụng activities. Layer 1 lists
   the day's nên/kiêng signs per activity from quyển 11, exactly as printed. Layer 2 weighs them by the quyển 10 notes
   (chỉ kỵ, bất chú nghi diệc bất chú kỵ, chư sự giai kỵ, do kỵ, tòng trọng luận) and Phô chú điều lệ. The book's
-  day-by-day month tables and Nghi kỵ đẳng đệ biểu are not transcribed online (Wikisource keeps only the day headers;
-  ctext refuses automated access), so layer 2 is tested clause by clause, not against printed days. Folk almanacs
-  (lunar-javascript's Thông thư table) are laxer: they mark nên on many days the book weighs as kiêng. Two readings:
+  day-by-day month tables and Nghi kỵ đẳng đệ biểu are not transcribed online (only the day headers are), so layer 2 is tested clause by clause, not against printed days. Almanacs on another tradition can mark nên on days
+  the book weighs as kiêng. Two readings:
   "Thiên Đức Nguyệt Đức hợp" is read as the listed spirits, not as all four Đức; "Đức hợp, Thiên xá, Thiên nguyện
   meet: nothing is avoided" drops only what a Đức can weigh, so Vãng vong and Tứ ly still hold. Without phục xã and
   huyền/vọng (owner decision 2026-12-17): Tắm gội skips its phục xã rule; Chữa bệnh avoids day 1 and day 15 (as vọng),
@@ -105,8 +111,8 @@ Why: Vietnamese lunar calendar packages on npm mostly convert dates and look up 
 ## Build
 
 - Modules: `types` · `util` · `jd` · `template` · `solar-input` · `ephemeris` · `year` (table codec) · `convert` ·
-  `calc` · `canchi` · `stars` · `facts` · `spirits` · `activities` · `anniversary` · `solar-term` · `format` · `parse` ·
-  `astro` (entry) · `chain` (entry) · `almanac` (entry: facts + spirits + activities, owner decision 2026-12-14: kept
+  `calc` · `canchi` · `stars` · `facts` · `spirits` · `activities` · `ages` · `good-day` · `anniversary` · `solar-term` · `format` · `parse` ·
+  `astro` (entry) · `chain` (entry) · `almanac` (entry: facts + spirits + activities + ages + good-day, owner decision 2026-12-14: kept
   in the lib, off the main entry).
 - `"sideEffects": ["./src/**"]`, not `false`: with `false`, `bun build --splitting` emits dangling exports
   (`Export 'A' is not defined`). `src` is not published, so consumers still see `dist` as side-effect free.

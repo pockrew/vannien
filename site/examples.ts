@@ -93,6 +93,21 @@ console.log(tet.diff("2025-01-29", "year"), tet.canChi().year.name);
 console.log(tet.nextAnniversary("2026-06-01").toSolar());`,
     },
     {
+      title: t("Good days", "Tìm ngày tốt"),
+      code: `import { format, toSolar } from "${PACKAGE}";
+import { ageOmens, clashingAges, dayOfficer, nextGoodDay } from "${PACKAGE}/almanac";
+
+// ${t("The next day fit for a wedding, skipping days kỵ the birth year 1986", "Ngày cưới gần nhất, bỏ các ngày kỵ tuổi 1986")}
+const day = nextGoodDay("Cưới gả", "2026-12-23", { birthYear: 1986 });
+if (day) {
+  console.log(format(day), toSolar(day));
+  console.log(dayOfficer(day).name, clashingAges(day).map((age) => age.name));
+}
+
+// ${t("Kim Lâu, Hoang Ốc and Tam Tai of that age in 2027", "Kim Lâu, Hoang Ốc, Tam Tai của tuổi đó trong năm 2027")}
+console.log(ageOmens(1986, 2027));`,
+    },
+    {
       title: t("Beyond 1800–2199", "Ngoài 1800–2199"),
       code: `import { format, toLunar } from "${PACKAGE}";
 import { useAstronomical } from "${PACKAGE}/astro";

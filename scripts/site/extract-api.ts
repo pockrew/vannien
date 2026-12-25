@@ -55,7 +55,11 @@ const parseDoc = (block = ""): Doc => {
       target = (more) => (doc[name] += ` ${more}`);
     }
   }
-  const tidy = (text: string): string => text.replace(/\s+/g, " ").trim();
+  const tidy = (text: string): string =>
+    text
+      .replace(/\{@link (\w+)\}/g, "`$1`")
+      .replace(/\s+/g, " ")
+      .trim();
   return {
     summary: tidy(doc.summary),
     params: doc.params.map((param) => ({ ...param, text: tidy(param.text) })),

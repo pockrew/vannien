@@ -2,7 +2,7 @@
 
 Lightweight Vietnamese lunar calendar (âm lịch) as a date library: conversion, lunar date arithmetic,
 can chi, solar terms, hoàng đạo days and hours, anniversaries, format and parse, plus lịch vạn niên facts of a day
-(trực, 28 tú, sao tốt/xấu, việc nên/kiêng) on a separate entry.
+(trực, 28 tú, sao tốt/xấu, việc nên/kiêng, finding a good day) on a separate entry.
 Zero dependencies, ESM, tree-shakable (`toLunar` alone ≈ 4 KB gzip, everything ≈ 7 KB).
 
 Docs, playground and troubleshooting: https://pockrew.github.io/vannien/ (English and Vietnamese).
@@ -61,13 +61,20 @@ Rules worth knowing:
 A separate entry, so the main one stays small:
 
 ```ts
-import { clashingAges, dayActivities, dayOfficer, daySpirits } from "@pockrew/vannien/almanac";
+import {
+  ageOmens,
+  clashingAges,
+  dayActivities,
+  dayOfficer,
+  daySpirits,
+  nextGoodDay,
+} from "@pockrew/vannien/almanac";
 
 dayOfficer("2026-12-14").name; // "Khai" (6/11 Bính Ngọ, a Nhâm Tuất day)
 clashingAges("2026-12-14").map((age) => age.name); // ["Bính Thìn", "Giáp Thìn"]
 daySpirits("2026-12-14").lucky.map((s) => s.name); // ["Nguyệt Đức", "Thời Dương", "Sinh Khí"]
 dayActivities("2026-12-14").suitable[0]?.name; // "Cúng tế"
-nextGoodDay("Cưới gả", "2026-12-23", { birthYear: 1995 }); // the next day fit for a wedding, not kỵ that age
+nextGoodDay("Cưới gả", "2026-12-23", { birthYear: 1986 }); // lunar 24/11/2026; 16/11 is fit too, but kỵ Bính Dần
 ageOmens(1988, 2026).kimLau; // "Thê"
 ```
 
@@ -84,20 +91,18 @@ Sources and rules:
 
 - Sao tốt/xấu and việc nên/kiêng follow Khâm định Hiệp Kỷ Biện Phương Thư (1739). Spirits are tested
   against the book's own month tables; activities are weighed by the book's rules (quyển 10, 11) and tested clause by
-  clause, since its day-by-day tables are not online. Folk almanacs are laxer and mark nên on many days the book
-  weighs as kiêng.
-- Trực and sao tốt/xấu follow the solar-term month (tiết lệnh), as the book and xemlicham.com do.
-- Trực, 28 tú, kỵ tuổi, hướng xuất hành and giờ xuất hành match xemlicham.com; other sites disagree with it and each other.
+  clause, since its day-by-day tables are not online. Almanacs that weigh the signs another way can give another answer.
+- Trực and sao tốt/xấu follow the solar-term month (tiết lệnh), as the book does.
+- Trực, 28 tú, kỵ tuổi, hướng xuất hành and giờ xuất hành are checked against published almanac pages. Almanacs do not
+  all use the same rules, so some differ.
 - Folk sayings, never part of a verdict: Bành Tổ bách kỵ (`dayBanhTo`, the text almanacs print) and Kim Lâu, Hoang Ốc,
-  Tam Tai (`ageOmens`, rules as Vietnamese almanacs state them; 2026 matches vtcnews.vn's table for 46 of 47 birth
-  years, the odd one being their own slip).
+  Tam Tai (`ageOmens`, rules as Vietnamese almanacs state them).
 - `nextGoodDay` takes the book's nên and kiêng, then skips taboo days and, with a birth year, the days kỵ that age.
-- Size: facts ≈ 7 KB gzip, `daySpirits` ≈ 9 KB, `dayActivities` ≈ 14 KB.
+- Size: facts ≈ 8 KB gzip, `daySpirits` ≈ 9 KB, `dayActivities` ≈ 14 KB, `nextGoodDay` ≈ 15 KB.
 
 ## Time zones
 
-The calendar is Vietnam's (UTC+7; UTC+8 before 1968, as Vietnam then followed the Chinese calendar) everywhere; a solar day maps to the same lunar day on any machine.
-What depends on the zone is which day an instant is:
+The calendar is Vietnam's (UTC+7; computed at UTC+8 before 1968) everywhere; a solar day maps to the same lunar day on any machine. What depends on the zone is which day an instant is:
 
 | Input                                                                               | Day used                                                       |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -117,10 +122,12 @@ gets the day before. Also: `today("Asia/Ho_Chi_Minh")`, `lunar(input, { timeZone
 
 ## Accuracy and range
 
-Lunar years 1800–2199 come from a built-in table generated with Hồ Ngọc Đức's rules on a precise ephemeris
-(astronomy-engine). It agrees with his amlich.js except where that program's lower-precision astronomy gives another day: 1938
-(leap month 7, not 8) and one month start in 2072, 2085, 2130, 2150, 2159, 2198 and 2199. Solar terms are also exact for every
-day in that range.
+Lunar years 1800–2199 come from a built-in table computed with a precise ephemeris. From 1968, when UTC+7 became
+Vietnam's official time, it follows the rules of the official calendar. Years before 1968 are computed at UTC+8. The
+calendars printed in those years were made by other methods, so a day in an old document can differ, most often in the
+19th century. Solar terms cover every day in 1800–2199.
+
+Version 0.3.0 changed years before 1968 from UTC+7 to UTC+8; lunar dates of those years computed by 0.2.0 may differ.
 
 Other years throw `RangeError` unless you opt in:
 
@@ -130,8 +137,7 @@ useAstronomical(); // computes years 1–9999 with Meeus' algorithms (lower prec
 ```
 
 The fallback matches the table in 393 of its 400 years and drifts further from the present (ΔT is only
-extrapolated there). Before 1968 Vietnam followed the Chinese (UTC+8) calendar, and so does this library: every day of 1900–1967 matches
-ICU's Chinese calendar. The South kept UTC+8 until 1975; that is not modelled.
+extrapolated there).
 
 ## Credits
 

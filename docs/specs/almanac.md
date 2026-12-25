@@ -18,15 +18,17 @@ planned: **Ngọc Hạp Thông Thư**; replaced by Khâm định Hiệp Kỷ Bi�
 ## Phase 2: rules from Khâm định Hiệp Kỷ Biện Phương Thư
 
 Owner decision (2026-12-14): rules from the book (Wikisource text), checked against the book's own month tables, then
-xemlicham/ngaydep; Vietnamese-only customs marked as such with their own source.
+published almanac pages; Vietnamese-only customs marked as such with their own source.
 
 - Done, released in 0.2.0: day spirits (sao tốt/xấu), `src/spirits.ts`; việc nên/kiêng (37 dân dụng activities, two
   layers), `src/activities.ts`.
+- Done for 0.3.0: Bành Tổ bách kỵ (`dayBanhTo`), Kim Lâu, Hoang Ốc and Tam Tai (`ageOmens`, `src/ages.ts`), and the
+  search for a day fit for an activity (`nextGoodDay`, `src/good-day.ts`).
 - Dropped (owner decision 2026-12-17): huyền/vọng, phục xã, trường/đoản tinh.
 
 ## Phase 2 (original note)
 
 - Việc nên làm / kiêng per trực and per mansion; good and bad stars (sao tốt / sao xấu) of the day.
 
-Each item ships with tests: facts against xemlicham.com pages, spirits against the book's month tables, activities
+Each item ships with tests: facts against published almanac pages, spirits against the book's month tables, activities
 clause by clause (the book's day-by-day tables are not online).

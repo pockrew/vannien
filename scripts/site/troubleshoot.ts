@@ -145,8 +145,8 @@ module.exports = {
   {
     id: "invalid-number",
     group: "runtime",
-    title: "RangeError: Invalid amount: … (or year, Julian day)",
-    pattern: "^RangeError: Invalid (amount|year|Julian day): ",
+    title: "RangeError: Invalid amount: … (or year, birth year, within, Julian day)",
+    pattern: "^RangeError: Invalid (amount|year|birth year|within|Julian day): ",
     cause: {
       en: 'A whole number was expected but the value was a fraction (often from a division), `NaN`, `Infinity`, or a number in a string (`"2026"` from a form or URL).',
       vi: 'Cần số nguyên nhưng giá trị là số lẻ (thường do phép chia), `NaN`, `Infinity`, hoặc số dạng chuỗi (`"2026"` từ form hoặc URL).',
@@ -235,6 +235,54 @@ module.exports = {
     fixCode: ["soundElement(yearCanChi(1990)).name"],
   },
   {
+    id: "unknown-activity",
+    group: "runtime",
+    title: "RangeError: Unknown activity: …",
+    cause: {
+      en: "`nextGoodDay` got a name that is not one of the book's 37 activities. The spelling must match, including capitals and accents.",
+      vi: "`nextGoodDay` nhận tên không thuộc 37 việc trong sách. Tên phải viết đúng, kể cả chữ hoa và dấu.",
+    },
+    fails: ['nextGoodDay("Đám cưới", "2026-12-23")'],
+    fix: {
+      en: "Take the name from `dayActivities`, whose `notes` list all 37.",
+      vi: "Lấy tên từ `dayActivities`: `notes` liệt kê đủ 37 việc.",
+    },
+    fixCode: [
+      'dayActivities("2026-12-23").notes.slice(0, 5).map((note) => note.name)',
+      'nextGoodDay("Cưới gả", "2026-12-23")',
+    ],
+  },
+  {
+    id: "search-window",
+    group: "runtime",
+    title: "RangeError: within must be 1-3660, not …",
+    cause: {
+      en: "`nextGoodDay` looks through at most 3660 days (about ten years) in one call.",
+      vi: "Mỗi lần gọi, `nextGoodDay` chỉ tìm tối đa 3660 ngày (khoảng mười năm).",
+    },
+    fails: ['nextGoodDay("Cưới gả", "2026-12-23", { within: 5000 })'],
+    fix: {
+      en: "Pass a smaller `within`; to go on, call again from the day after the last one searched.",
+      vi: "Truyền `within` nhỏ hơn; muốn tìm tiếp thì gọi lại từ ngày kế sau ngày cuối đã tìm.",
+    },
+    fixCode: ['nextGoodDay("Cưới gả", "2026-12-23", { within: 366 })'],
+  },
+  {
+    id: "year-before-birth",
+    group: "runtime",
+    title: "RangeError: Year … is before the birth year …",
+    cause: {
+      en: "`ageOmens` takes the birth year first, then the year to look at.",
+      vi: "`ageOmens` nhận năm sinh trước, năm cần xem sau.",
+    },
+    fails: ["ageOmens(2026, 1988)"],
+    fix: {
+      en: "Swap the two arguments. Both are lunar years, so someone born before Tết counts in the year before.",
+      vi: "Đổi chỗ hai tham số. Cả hai đều là năm âm, nên người sinh trước Tết tính vào năm trước.",
+    },
+    fixCode: ["ageOmens(1988, 2026).age"],
+  },
+  {
     id: "invalid-unit",
     group: "runtime",
     title: 'RangeError: Invalid unit: "…"',
@@ -313,12 +361,12 @@ toLunar("2026-02-17"); // { year: 2026, month: 1, day: 1, leap: false }`,
       vi: "Một ngày khác với lịch hoặc ứng dụng khác",
     },
     cause: {
-      en: "Chinese calendars and libraries (`Intl` `chinese`, `lunar-javascript`) use UTC+8, so some months start a day apart (Tết 1985, 2007). Libraries built on amlich.js astronomy, which is less precise, give another day in 1938 and a few months after 2070.",
-      vi: "Lịch và thư viện Trung Quốc (`Intl` `chinese`, `lunar-javascript`) dùng UTC+8, nên vài tháng bắt đầu lệch một ngày (Tết 1985, 2007). Các thư viện dựa trên thiên văn của amlich.js, vốn kém chính xác hơn, cho ra ngày khác ở năm 1938 và vài tháng sau 2070.",
+      en: "Calendars differ when they are computed for another time zone (Tết 1985 and 2007 fell on another day at UTC+8), when a new moon falls close to midnight, or when they follow other rules for years before 1968.",
+      vi: "Các lịch có thể lệch nhau khi tính theo múi giờ khác (Tết 1985 và 2007 rơi vào ngày khác nếu tính theo UTC+8), khi trăng mới rơi sát nửa đêm, hoặc khi dùng quy tắc khác cho các năm trước 1968.",
     },
     fix: {
-      en: "This library follows the Vietnamese calendar (UTC+7) with a precise ephemeris; see Range and accuracy.",
-      vi: "Thư viện này theo lịch Việt Nam (UTC+7) với lịch thiên văn chính xác; xem Phạm vi và độ chính xác.",
+      en: "Check which time zone and period the other calendar uses. This library uses UTC+7, and UTC+8 before 1968; see Range and accuracy.",
+      vi: "Xem lịch kia dùng múi giờ nào và áp dụng cho giai đoạn nào. Thư viện này dùng UTC+7, trước 1968 dùng UTC+8; xem Phạm vi và độ chính xác.",
     },
   },
 ];

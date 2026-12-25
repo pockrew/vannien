@@ -1,6 +1,6 @@
 {
   "name": "@pockrew/vannien",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Vietnamese lunar calendar (âm lịch, lịch vạn niên) date library: conversion, arithmetic, can chi, solar terms, hoàng đạo",
   "keywords": [
     "amlich",

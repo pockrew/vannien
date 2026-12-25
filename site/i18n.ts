@@ -16,7 +16,7 @@ const en = {
     "Lightweight Vietnamese lunar calendar date library: conversion, lunar arithmetic, stems and branches, solar terms, auspicious days. API docs and playground.",
   heading: "The Vietnamese lunar calendar for JavaScript",
   tagline:
-    "A tiny, tree-shakable date library for the Vietnamese lunar calendar: conversion, lunar date arithmetic, stems and branches, solar terms, auspicious days and hours, anniversaries, format and parse, plus lịch vạn niên facts of a day.",
+    "A tiny, tree-shakable date library for the Vietnamese lunar calendar: conversion, lunar date arithmetic, stems and branches, solar terms, auspicious days and hours, anniversaries, format and parse, plus lịch vạn niên facts of a day and a search for good days.",
   facts: ["Zero dependencies", "≈ 4 KB gzip core", "Precise 1800–2199", "TypeScript", "ESM"],
   language: "Language",
   copy: "Copy",
@@ -115,9 +115,9 @@ const en = {
   sample: (date: string): string => `For ${date}`,
   rangeTitle: "Range and accuracy",
   rangeText:
-    "Lunar years 1800–2199 come from a built-in table computed with a precise ephemeris. Other years throw <code>RangeError</code> unless you opt in to the slower, less precise algorithms of Jean Meeus, which cover years 1–9999:",
+    "Lunar years 1800–2199 come from a built-in table computed with a precise ephemeris. Other years throw <code>RangeError</code> unless you opt in to a slower approximate calculation, which covers years 1–9999:",
   rangeNote:
-    "Before 1968 Vietnam followed the Chinese calendar (UTC+8), and so do these dates: every day of 1900–1967 matches ICU's Chinese calendar.",
+    "From 1968 the table follows the rules of Vietnam's official calendar (UTC+7). Earlier years are computed at UTC+8, while the calendars printed then were made by other methods, so a day in an old document can differ, most often in the 19th century.",
 
   timeZones: "Time zones",
   zonesIntro:
@@ -149,7 +149,7 @@ const vi: Strings = {
     "Thư viện âm lịch Việt Nam gọn nhẹ: chuyển đổi, tính ngày âm, can chi, tiết khí, ngày giờ hoàng đạo. Tài liệu API và trang chạy thử.",
   heading: "Âm lịch Việt Nam cho JavaScript",
   tagline:
-    "Thư viện ngày tháng âm lịch nhỏ gọn, tree-shakable: chuyển đổi, cộng trừ ngày âm, can chi, tiết khí, ngày giờ hoàng đạo, ngày giỗ, định dạng và đọc chuỗi ngày, cùng các thông tin lịch vạn niên của ngày.",
+    "Thư viện ngày tháng âm lịch nhỏ gọn, tree-shakable: chuyển đổi, cộng trừ ngày âm, can chi, tiết khí, ngày giờ hoàng đạo, ngày giỗ, định dạng và đọc chuỗi ngày, cùng thông tin lịch vạn niên của ngày và tìm ngày tốt theo việc.",
   facts: ["Không phụ thuộc", "Lõi ≈ 4 KB gzip", "Chính xác 1800–2199", "TypeScript", "ESM"],
   language: "Ngôn ngữ",
   copy: "Sao chép",
@@ -246,9 +246,9 @@ const vi: Strings = {
   sample: (date) => `Với ${date}`,
   rangeTitle: "Phạm vi và độ chính xác",
   rangeText:
-    "Năm âm 1800–2199 lấy từ bảng có sẵn, tính bằng lịch thiên văn chính xác. Năm khác ném <code>RangeError</code>, trừ khi bạn bật thuật toán của Jean Meeus (chậm hơn, kém chính xác hơn, cho năm 1–9999):",
+    "Năm âm 1800–2199 lấy từ bảng có sẵn, tính bằng lịch thiên văn chính xác. Năm khác ném <code>RangeError</code>, trừ khi bạn bật cách tính gần đúng (chậm hơn, cho năm 1–9999):",
   rangeNote:
-    "Trước 1968 Việt Nam theo lịch Trung Quốc (UTC+8), thư viện cũng vậy: mọi ngày 1900–1967 khớp lịch Trung Quốc của ICU.",
+    "Từ 1968, bảng theo quy tắc lịch chính thức của Việt Nam (UTC+7). Các năm trước đó được tính theo UTC+8, còn lịch in thời đó làm theo cách khác, nên ngày ghi trong giấy tờ cũ có thể lệch, thường gặp nhất ở thế kỷ 19.",
 
   timeZones: "Múi giờ",
   zonesIntro:

@@ -60,6 +60,13 @@ export const API_EXAMPLES: Record<string, readonly string[]> = {
   daySpirits: ['daySpirits("2026-12-14")'],
   dayActivities: ['dayActivities("2026-12-14").suitable'],
   dayTaboos: ['dayTaboos("2026-01-06")'],
+  dayBanhTo: ['dayBanhTo("2026-12-14").stem.text', 'dayBanhTo("2026-12-14").branch.text'],
+  ageOmens: ["ageOmens(1988, 2026)"],
+  nextGoodDay: [
+    'nextGoodDay("Cưới gả", "2026-12-23")',
+    'nextGoodDay("Cưới gả", "2026-12-23", { birthYear: 1986 })',
+    'nextGoodDay("Cưới gả", "2026-12-25", { within: 7 })',
+  ],
 
   anniversary: ["anniversary({ year: 2023, month: 2, day: 10, leap: true }, 2026)"],
   nextAnniversary: [

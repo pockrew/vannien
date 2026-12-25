@@ -95,10 +95,10 @@ export const SUMMARY: Record<string, string> = {
   lunar:
     "Bọc một ngày thành `Lunar` để gọi nối chuỗi; mặc định là lúc này, đọc theo `options.timeZone` hoặc múi giờ máy.",
   computeLunarYear:
-    "Tính cấu trúc một năm âm từ vị trí mặt trời và mặt trăng theo quy tắc của Hồ Ngọc Đức (UTC+7). Chỉ nhận năm 1–9999: xa hơn thì lịch thiên văn sai lệch, và các hàm duyệt từng năm (`addMonths`, `differenceInMonths`) phải có giới hạn với dữ liệu không tin cậy.",
+    "Tính cấu trúc một năm âm từ vị trí mặt trời và mặt trăng theo quy tắc âm lịch Việt Nam (UTC+7; UTC+8 trước 1968). Chỉ nhận năm 1–9999: xa hơn thì lịch thiên văn sai lệch, và các hàm duyệt từng năm (`addMonths`, `differenceInMonths`) phải có giới hạn với dữ liệu không tin cậy.",
   Sky: "Vị trí trăng mới và mặt trời; cho phép chạy quy tắc lịch trên bất kỳ bộ lịch thiên văn (ephemeris) nào.",
   "Sky.newMoonDay":
-    "Số ngày Julius (giờ Việt Nam) của lần trăng mới thứ `k`; 0 là trăng mới ngày 2000-01-06.",
+    "Số ngày Julius (giờ Việt Nam: UTC+7, UTC+8 trước 1968) của lần trăng mới thứ `k`; 0 là trăng mới ngày 2000-01-06.",
   "Sky.sunSection":
     "Mặt trời nằm ở cung nào trong `parts` cung hoàng đạo bằng nhau (0 tại xuân phân) vào nửa đêm đầu ngày `jdn`.",
   LunarYear: "Bố cục tháng của một năm âm.",
@@ -168,12 +168,40 @@ export const SUMMARY: Record<string, string> = {
     "Giờ xuất hành Lý Thuần Phong (Tiểu Lục Nhâm): đếm tháng, ngày, giờ âm từ Đại An. Tháng nhuận tính như tháng thường. Trả về 12 canh giờ từ Tý.",
   dayTaboos:
     "Các ngày xấu trong tháng âm: Tam nương, Nguyệt kỵ, Dương Công kỵ nhật và Nguyệt tận (ngày cuối tháng). Đa số ngày trả về mảng rỗng.",
+  BanhToLine: "Một câu của Bành Tổ bách kỵ: việc không nên làm vào ngày có can hoặc chi đó.",
+  "BanhToLine.han": "Nguyên văn chữ Hán như lịch in.",
+  "BanhToLine.name": 'Can hoặc chi, ví dụ "Giáp".',
+  "BanhToLine.text": 'Nghĩa tiếng Việt, ví dụ "Không mở kho, của cải hao tán".',
+  dayBanhTo:
+    "Bành Tổ bách kỵ của ngày: một câu theo can và một câu theo chi. Đây là câu truyền miệng, không phải quy tắc của Hiệp Kỷ, nên khi hiển thị cần ghi rõ.",
+  KimLau: "Hạn Kim Lâu được cho là hại ai: bản thân, vợ, con hoặc gia súc.",
+  HoangOc: "Một trong sáu cung Hoang Ốc.",
+  "HoangOc.index": "Từ 1 đến 6.",
+  "HoangOc.name": 'Ví dụ "Tam Địa Sát".',
+  "HoangOc.lucky": "`true` với Nhất Cát, Nhì Nghi và Tứ Tấn Tài.",
+  AgeOmens: "Các hạn của một tuổi trong một năm âm.",
+  "AgeOmens.age": "Tuổi mụ: năm âm đang xét trừ năm sinh, cộng một.",
+  "AgeOmens.kimLau": "Kim Lâu khi tuổi mụ chia 9 dư 1, 3, 6 hoặc 8; các tuổi khác là `null`.",
+  "AgeOmens.hoangOc": "Cung Hoang Ốc của tuổi.",
+  "AgeOmens.tamTaiYears": 'Ba năm Tam Tai theo địa chi của năm sinh, ví dụ ["Dần", "Mão", "Thìn"].',
+  "AgeOmens.tamTai": "Năm `year` có phải một trong ba năm đó không.",
+  ageOmens:
+    "Kim Lâu, Hoang Ốc và Tam Tai của người sinh năm âm `birthYear` trong năm âm `year`. Đây là tục dân gian khi làm nhà (xem tuổi gia chủ) và khi cưới (xem Kim Lâu theo tuổi cô dâu).",
+  GoodDayOptions: "Tùy chọn của `nextGoodDay`.",
+  "GoodDayOptions.within": "Số ngày cần tìm, tính từ `from`: mặc định 366, tối đa 3660.",
+  "GoodDayOptions.birthYear": "Năm sinh âm lịch: bỏ qua các ngày kỵ tuổi đó (`clashingAges`).",
+  "GoodDayOptions.skipTaboos":
+    "Bỏ qua ngày Tam nương, Nguyệt kỵ, Dương Công kỵ nhật và Nguyệt tận (`dayTaboos`); mặc định `true`.",
+  nextGoodDay:
+    "Ngày đầu tiên, tính từ `from`, mà Hiệp Kỷ ghi nên làm và không ghi kiêng việc đã cho. Trả về `null` nếu không có ngày nào trong `options.within` ngày.",
 };
 
 /** Parameter text by `name.param`. */
 export const PARAMS: Record<string, string> = {
   "computeLunarYear.sky":
     "lịch thiên văn dùng để tính; bảng có sẵn được sinh bằng một lịch chính xác",
+  "nextGoodDay.activity":
+    'tên tiếng Việt của việc ("Cưới gả") hoặc tên trong sách, như `dayActivities` liệt kê',
 };
 
 /** `@throws` text by its English original. */
@@ -204,4 +232,8 @@ export const THROWS: Record<string, string> = {
     "RangeError khi một ngày không tồn tại hoặc năm ngoài phạm vi",
   "RangeError when the text does not match the template or the date does not exist":
     "RangeError khi chuỗi không khớp mẫu hoặc ngày không tồn tại",
+  "RangeError when a year is not an integer or `year` is before `birthYear`":
+    "RangeError khi một năm không phải số nguyên hoặc `year` trước `birthYear`",
+  "RangeError when the activity is unknown, an input is invalid or a day is out of range":
+    "RangeError khi không có việc đó, đầu vào không hợp lệ hoặc ngày ngoài phạm vi",
 };

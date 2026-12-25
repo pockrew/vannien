@@ -4,7 +4,7 @@
 
 /** Where new moons and the sun are; lets the calendar rules run on any ephemeris. */
 export interface Sky {
-  /** Day number (JDN, Vietnam calendar time, {@link zoneOfDay}) of new moon `k`; 0 is the new moon of 2000-01-06. */
+  /** Day number (JDN, Vietnam time: UTC+7, UTC+8 before 1968) of new moon `k`; 0 is the new moon of 2000-01-06. */
   newMoonDay: (k: number) => number;
   /** Which of `parts` equal ecliptic arcs (0 at the March equinox) holds the sun at the midnight starting day `jdn`. */
   sunSection: (jdn: number, parts: number) => number;
